@@ -1,0 +1,2636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>K323 SI Prefixes Drill</title>
+<style>
+
+    /* ===== Self-Contained Reset & Utility Styles (Zero External Dependencies) ===== */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--c-border); }
+    html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    body { margin: 0; line-height: inherit; font-size: 14px; }
+    h1, h2, h3, p { margin: 0; }
+    button, input { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; background-color: transparent; }
+    button { background-image: none; }
+    table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
+    svg, canvas { display: block; }
+    kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    /* Layout & Display */
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .hidden { display: none; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { inset: 0; }
+
+    /* Flex & Grid */
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .flex-col-reverse { flex-direction: column-reverse; }
+    .flex-wrap { flex-wrap: wrap; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-stretch { align-items: stretch; }
+    .justify-start { justify-content: flex-start; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+
+    /* Gaps */
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-x-3 { column-gap: 0.75rem; }
+    .gap-y-1 { row-gap: 0.25rem; }
+
+    /* Vertical Spacing (space-y-*) */
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+
+    /* Padding & Margin */
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .-mx-1 { margin-left: -0.25rem; margin-right: -0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .p-0 { padding: 0; }
+    .p-1 { padding: 0.25rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pb-0\.5 { padding-bottom: 0.125rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pb-3\.5 { padding-bottom: 0.875rem; }
+    .pl-2 { padding-left: 0.5rem; }
+    .pr-3 { padding-right: 0.75rem; }
+
+    /* Sizing */
+    .w-2\.5 { width: 0.625rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-4 { width: 1rem; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-24 { width: 6rem; }
+    .w-px { width: 1px; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[400px\] { min-width: 400px; }
+    .max-w-full { max-width: 100%; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .h-2 { height: 0.5rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-4 { height: 1rem; }
+    .h-6 { height: 1.5rem; }
+    .h-7 { height: 1.75rem; }
+    .h-10 { height: 2.5rem; }
+    .h-12 { height: 3rem; }
+    .h-24 { height: 6rem; }
+    .h-full { height: 100%; }
+
+    /* Typography */
+    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .font-normal { font-weight: 400; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .italic { font-style: italic; }
+    .uppercase { text-transform: uppercase; }
+    .capitalize { text-transform: capitalize; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .underline-offset-2 { text-underline-offset: 2px; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .text-6xl { font-size: 3.75rem; line-height: 1; }
+    .leading-none { line-height: 1; }
+    .leading-tight { line-height: 1.25; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+
+    /* Colors */
+    .bg-\[var\(--c-bg\)\] { background-color: var(--c-bg); }
+    .bg-\[var\(--c-border\)\] { background-color: var(--c-border); }
+    .bg-\[var\(--c-card\)\] { background-color: var(--c-card); }
+    .bg-\[var\(--c-primary\)\] { background-color: var(--c-primary); }
+    .bg-\[var\(--c-success\)\] { background-color: var(--c-success); }
+    .text-\[var\(--c-fg\)\] { color: var(--c-fg); }
+    .text-\[var\(--c-muted\)\] { color: var(--c-muted); }
+    .text-\[var\(--c-primary\)\] { color: var(--c-primary); }
+    .text-\[var\(--c-primary-fg\)\] { color: var(--c-primary-fg); }
+    .text-white { color: #FFFFFF; }
+    .placeholder\:text-\[var\(--c-placeholder\)\]::placeholder { color: var(--c-placeholder); }
+
+    /* Borders & Dividers */
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-l-4 { border-left-width: 4px; }
+    .border-dashed { border-style: dashed; }
+    .border-collapse { border-collapse: collapse; }
+    .border-\[var\(--c-border\)\] { border-color: var(--c-border); }
+    .border-\[var\(--c-card-line\)\] { border-color: var(--c-card-line); }
+    .border-\[var\(--c-primary\)\] { border-color: var(--c-primary); }
+    .border-\[var\(--c-success\)\] { border-color: var(--c-success); }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .divide-\[var\(--c-card-line\)\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--c-card-line); }
+
+    /* Radius, Shadow, Effects */
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(43, 71, 83, 0.08); }
+    .opacity-50 { opacity: 0.5; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .-rotate-90 { transform: rotate(-90deg); }
+
+    /* Interaction & Transitions */
+    .cursor-pointer { cursor: pointer; }
+    .cursor-default { cursor: default; }
+    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+
+    .focus\:outline-none:focus { outline: none; }
+    .focus\:border-\[var\(--c-primary\)\]:focus { border-color: var(--c-primary); }
+    .hover\:border-\[var\(--c-primary\)\]:hover { border-color: var(--c-primary); }
+    .hover\:border-\[var\(--c-error\)\]:hover { border-color: var(--c-error); }
+    .hover\:border-\[var\(--c-warning\)\]:hover { border-color: var(--c-warning); }
+    .hover\:text-\[var\(--c-fg\)\]:hover { color: var(--c-fg); }
+    .hover\:opacity-90:hover { opacity: 0.9; }
+    .hover\:underline:hover { text-decoration-line: underline; }
+    .disabled\:opacity-35:disabled { opacity: 0.35; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; }
+    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
+    .disabled\:shadow-none:disabled { box-shadow: none; }
+
+    /* Responsive: sm (>= 640px) */
+    @media (min-width: 640px) {
+      .sm\:inline { display: inline; }
+      .sm\:inline-flex { display: inline-flex; }
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-start { align-items: flex-start; }
+      .sm\:items-center { align-items: center; }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:gap-3 { gap: 0.75rem; }
+      .sm\:gap-4 { gap: 1rem; }
+      .sm\:space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+      .sm\:space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-7 { padding: 1.75rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+      .sm\:py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+      .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+      .sm\:w-11 { width: 2.75rem; }
+      .sm\:w-auto { width: auto; }
+      .sm\:h-11 { height: 2.75rem; }
+      .sm\:text-left { text-align: left; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+      .sm\:text-7xl { font-size: 4.5rem; line-height: 1; }
+    }
+
+    /* Responsive: md (>= 768px) */
+    @media (min-width: 768px) {
+      .md\:inline { display: inline; }
+    }
+
+    /* Responsive: lg (>= 1024px) */
+    @media (min-width: 1024px) {
+      .lg\:block { display: block; }
+      .lg\:flex { display: flex; }
+      .lg\:flex-col { flex-direction: column; }
+      .lg\:hidden { display: none; }
+      .lg\:grid-cols-\[195px_1fr_215px\] { grid-template-columns: 195px 1fr 215px; }
+    }
+
+    body.theme-coastal {
+      /* Exact swatches sampled from uploaded palette */
+      --p-mint:   #ADDBC4;
+      --p-aqua:   #8FD2C8;
+      --p-ocean:  #77B1BC;
+      --p-petrol: #2B4753;
+      --p-slate:  #3F4E53;
+
+      /* Bright vibrant surfaces & high-contrast inks */
+      --c-bg:          #EEF7F4;
+      --c-card:        #FFFFFF;
+      --c-border:      #B8DAD3;
+      --c-card-line:   #DCECE8;
+      --c-fg:          #2B4753;
+      --c-muted:       #3F4E53;
+      --c-placeholder: #6B848B;
+      --c-primary:     #2B4753;
+      --c-primary-fg:  #FFFFFF;
+      --c-success:     #169B73;
+      --c-warning:     #D9822B;
+      --c-error:       #D44747;
+
+      background-color: var(--c-bg);
+      background-image:
+        radial-gradient(ellipse 85% 55% at 8% -8%, rgba(173, 219, 196, 0.78), transparent 58%),
+        radial-gradient(ellipse 75% 50% at 95% 2%, rgba(143, 210, 200, 0.62), transparent 54%),
+        radial-gradient(ellipse 70% 45% at 52% 104%, rgba(119, 177, 188, 0.45), transparent 56%);
+      background-attachment: fixed;
+      color: var(--c-fg);
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--c-border);
+      box-shadow:
+        0 1px 3px rgba(43, 71, 83, 0.06),
+        0 14px 32px -18px rgba(43, 71, 83, 0.22);
+    }
+
+    .header-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .header-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg,
+        #ADDBC4 0% 20%,
+        #8FD2C8 20% 40%,
+        #77B1BC 40% 60%,
+        #2B4753 60% 80%,
+        #3F4E53 80% 100%);
+    }
+
+    .hero-readout {
+      background: linear-gradient(135deg, #E2F4EC 0%, #D5EFEA 50%, #D1E9F0 100%);
+      border: 1.5px solid #77B1BC;
+      color: #2B4753;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 8px 16px -12px rgba(43, 71, 83, 0.35);
+    }
+
+    .tint-success {
+      background: rgba(22, 155, 115, 0.14);
+      border-color: rgba(22, 155, 115, 0.55);
+    }
+    .tint-error {
+      background: rgba(212, 71, 71, 0.12);
+      border-color: rgba(212, 71, 71, 0.52);
+    }
+    .tint-primary {
+      background: linear-gradient(135deg, rgba(173, 219, 196, 0.48), rgba(143, 210, 200, 0.42));
+      border-color: #77B1BC;
+    }
+    .tint-warning {
+      background: rgba(217, 130, 43, 0.15);
+      border-color: rgba(217, 130, 43, 0.52);
+    }
+
+    .brand-emblem {
+      background: linear-gradient(135deg, #2B4753 0%, #467F8D 55%, #77B1BC 100%);
+      box-shadow: 0 8px 18px -6px rgba(43, 71, 83, 0.5);
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, #2B4753 0%, #3A7685 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -8px rgba(43, 71, 83, 0.62);
+      transition: transform 120ms ease, opacity 140ms ease, box-shadow 140ms ease;
+    }
+    @media (hover: hover) {
+      .primary-btn:not(:disabled):hover {
+        background: linear-gradient(135deg, #233B46 0%, #2F6876 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 12px 22px -10px rgba(43, 71, 83, 0.72);
+      }
+    }
+    .primary-btn:not(:disabled):active { transform: translateY(0) scale(0.99); }
+
+    .option-btn {
+      min-height: 54px;
+      background-color: #F7FCFA;
+      border-color: #C3DFD8;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: transform 110ms ease, border-color 130ms ease, background-color 130ms ease, box-shadow 130ms ease;
+    }
+    @media (hover: hover) {
+      .option-btn:not(:disabled):hover {
+        border-color: #77B1BC;
+        background: linear-gradient(135deg, #E8F7F2, #DFF2F5);
+        transform: translateY(-1.5px);
+        box-shadow: 0 8px 16px -10px rgba(43, 71, 83, 0.35);
+      }
+    }
+    .option-btn:not(:disabled):active {
+      transform: scale(0.985);
+      border-color: #2B4753;
+      background: #DCF1EC;
+    }
+
+    .tap-pill {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(7px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes slideToast {
+      0% { opacity: 0; transform: translateX(10px) scale(0.96); }
+      100% { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes flashGreen {
+      0% { box-shadow: 0 0 0 0 rgba(22, 155, 115, 0.45); }
+      100% { box-shadow: 0 0 0 12px transparent; }
+    }
+    @keyframes flashRed {
+      0% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(212, 71, 71, 0.42); }
+      22% { transform: translateX(-5px); }
+      52% { transform: translateX(5px); }
+      78% { transform: translateX(-2px); }
+      100% { transform: translateX(0); box-shadow: 0 0 0 12px transparent; }
+    }
+    @keyframes timerUrgent {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.72; transform: scale(1.04); }
+    }
+    @keyframes subtlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .animate-pop { animation: popIn 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .animate-toast { animation: slideToast 190ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .flash-green { animation: flashGreen 320ms ease-out; }
+    .flash-red { animation: flashRed 340ms ease-out; }
+    .timer-urgent { animation: timerUrgent 650ms ease-in-out infinite; }
+    .pulse-soft { animation: subtlePulse 1.6s ease-in-out infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-pop, .animate-toast, .flash-green, .flash-red, .timer-urgent, .pulse-soft, .option-btn, .primary-btn {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+
+    .tab-strip {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-snap-type: x proximity;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+    .tab-strip > button { scroll-snap-align: start; }
+
+    .timer-bar-fill {
+      transition: width 85ms linear, background 220ms ease;
+      background: linear-gradient(90deg, #8FD2C8 0%, #77B1BC 55%, #2B4753 100%);
+    }
+    .timer-ring-progress { transition: stroke-dashoffset 85ms linear, stroke 220ms ease; }
+
+    .rank-gold {
+      background: linear-gradient(135deg, rgba(173, 219, 196, 0.58), rgba(143, 210, 200, 0.48));
+      border-color: #77B1BC;
+    }
+    .rank-silver {
+      background: rgba(119, 177, 188, 0.16);
+      border-color: rgba(119, 177, 188, 0.52);
+    }
+    .rank-bronze {
+      background: rgba(63, 78, 83, 0.10);
+      border-color: rgba(63, 78, 83, 0.34);
+    }
+
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="theme-coastal antialiased m-0 p-0">
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <div class="max-w-5xl mx-auto px-3.5 py-4 sm:px-6 sm:py-6 space-y-4 sm:space-y-5">
+
+    <!-- ===================== HERO HEADER ===================== -->
+    <header class="glass-card header-card rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex items-center gap-3 min-w-0">
+        <!-- Custom SVG Emblem -->
+        <div class="brand-emblem w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg viewBox="0 0 28 28" class="w-6 h-6 text-[var(--c-primary-fg)]" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 18h18" opacity="0.55" />
+            <path d="M7 18V12M11 18V9M15 18v-4M19 18v-7M23 18V6" />
+            <circle cx="23" cy="6" r="1.4" fill="currentColor" stroke="none" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold tint-primary border text-[var(--c-fg)]">
+              K323 &middot; Topic 1
+            </span>
+            <span class="text-xs text-[var(--c-muted)] hidden sm:inline">G3 Physics &middot; LO 1(c)</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[var(--c-fg)] truncate">
+            SI Prefixes Drill
+          </h1>
+        </div>
+      </div>
+
+      <!-- Segmented Mode Switcher (Full-width 2-col on mobile, compact pill on desktop) -->
+      <nav aria-label="Game modes" class="grid grid-cols-2 sm:inline-flex p-1 rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] w-full sm:w-auto shrink-0 gap-1">
+        <button id="modeBtnPractice" type="button"
+          class="tap-pill flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H16v14H6.5A2.5 2.5 0 0 0 4 19V5.5Z" />
+            <path d="M4 16.5A2.5 2.5 0 0 1 6.5 14H16" />
+          </svg>
+          <span>Practice</span>
+        </button>
+        <button id="modeBtnChallenge" type="button"
+          class="tap-pill flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer">
+          <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="11" r="6.5" />
+            <path d="M10 7.5v3.5l2.2 1.5M7.5 2.5h5" />
+          </svg>
+          <span>90s Challenge</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ===================== PRACTICE MODE ===================== -->
+    <main id="practiceView" class="max-w-3xl mx-auto space-y-3.5 sm:space-y-4">
+
+      <!-- Sub-mode Horizontal Pill Strip -->
+      <div class="tab-strip flex gap-2 overflow-x-auto pb-0.5 -mx-1 px-1" role="tablist" aria-label="Practice sub-modes">
+        <button type="button" role="tab" data-submode="prefix" class="submode-btn tap-pill shrink-0 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer transition-all">1. Names</button>
+        <button type="button" role="tab" data-submode="symbol" class="submode-btn tap-pill shrink-0 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer transition-all">2. Symbols</button>
+        <button type="button" role="tab" data-submode="factor" class="submode-btn tap-pill shrink-0 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer transition-all">3. Factors</button>
+        <button type="button" role="tab" data-submode="convert" class="submode-btn tap-pill shrink-0 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer transition-all">4. Convert SI</button>
+        <button type="button" role="tab" data-submode="mixed" class="submode-btn tap-pill shrink-0 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer transition-all">5. Mixed</button>
+      </div>
+
+      <!-- Compact Practice Toolbar (Level + Retry Missed + Ladder) -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="inline-flex items-center gap-0.5 p-1 rounded-xl border border-[var(--c-border)] bg-[var(--c-card)]" role="group" aria-label="Difficulty level">
+          <button type="button" data-diff="foundations" class="diff-btn tap-pill px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all">Foundations</button>
+          <button type="button" data-diff="standard" class="diff-btn tap-pill px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all">Standard</button>
+          <button type="button" data-diff="stretch" class="diff-btn tap-pill px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all">Stretch</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="retryMissedBtn" type="button" class="tap-pill hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border tint-error text-xs font-semibold text-[var(--c-fg)] cursor-pointer hover:opacity-90 transition-opacity">
+            <svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10a6 6 0 1 0 1.8-4.2L4 7.5" />
+              <path d="M4 3.5v4h4" />
+            </svg>
+            Missed (<span id="missedCount">0</span>)
+          </button>
+
+          <button id="toggleRefBtn" type="button"
+            class="tap-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[var(--c-border)] bg-[var(--c-card)] text-xs font-semibold text-[var(--c-fg)] cursor-pointer transition-colors hover:border-[var(--c-primary)]"
+            aria-expanded="false" aria-controls="refLadderPanel">
+            <svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0 text-[var(--c-muted)]" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5h12M4 10h12M4 15h12" />
+            </svg>
+            <span id="refToggleLabel">Ladder</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Mode Active Banner -->
+      <div id="reviewBanner" class="hidden rounded-xl border tint-warning px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 animate-pop">
+        <div class="text-xs sm:text-sm font-medium text-[var(--c-fg)]">
+          <strong>Reviewing Missed:</strong> <span id="reviewRemaining">0</span> left &mdash; answer correctly to clear each one.
+        </div>
+        <button id="exitReviewBtn" type="button" class="tap-pill px-2.5 py-1 rounded-lg border border-[var(--c-border)] bg-[var(--c-card)] text-xs font-semibold text-[var(--c-fg)] cursor-pointer hover:border-[var(--c-primary)]">
+          Exit Review
+        </button>
+      </div>
+
+      <!-- Collapsible K323 Reference Ladder -->
+      <section id="refLadderPanel" class="hidden glass-card rounded-2xl p-4 animate-pop">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-bold text-[var(--c-fg)]">K323 Syllabus Prefixes Ladder</h2>
+            <p class="text-xs text-[var(--c-muted)]">Hide once confident for stronger exam recall.</p>
+          </div>
+          <span class="text-xs font-mono px-2 py-0.5 rounded-md border border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-muted)]">Base = &times; 10&#8304;</span>
+        </div>
+        <div class="overflow-x-auto -mx-1 px-1">
+          <table class="w-full text-xs sm:text-sm border-collapse min-w-[400px]">
+            <thead>
+              <tr class="border-b border-[var(--c-border)] text-left text-[var(--c-muted)]">
+                <th class="py-1.5 pr-3 font-semibold">Prefix</th>
+                <th class="py-1.5 px-2 font-semibold text-center">Symbol</th>
+                <th class="py-1.5 px-2 font-semibold">Factor</th>
+                <th class="py-1.5 pl-2 font-semibold">Real-World Anchor</th>
+              </tr>
+            </thead>
+            <tbody id="refTableBody" class="divide-y divide-[var(--c-card-line)]"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MAIN QUESTION CARD (placed high for mobile above-the-fold play!) -->
+      <section id="questionCard" class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="submodeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tint-primary border text-[var(--c-fg)]">
+              Prefix Names
+            </span>
+            <span id="weakSpotBadge" class="hidden inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-semibold tint-error border text-[var(--c-fg)]">
+              Weak-spot boost
+            </span>
+            <span id="questionCounter" class="text-xs font-medium text-[var(--c-muted)] tabular-nums">Q1</span>
+          </div>
+          <span class="text-xs text-[var(--c-muted)] hidden md:inline">
+            <kbd class="px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] text-xs">1</kbd>&ndash;<kbd class="px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] text-xs">4</kbd> answer &middot;
+            <kbd class="px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] text-xs">H</kbd> hint &middot;
+            <kbd class="px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] text-xs">Enter</kbd> next
+          </span>
+        </div>
+
+        <!-- Prompt + Luminous Readout Hero -->
+        <div class="space-y-3 py-0.5">
+          <p id="questionPrompt" class="text-base sm:text-lg font-semibold leading-snug text-[var(--c-fg)]"></p>
+          <div id="questionHero" class="hidden flex justify-start">
+            <span id="questionHeroText"
+              class="hero-readout inline-flex items-center px-5 py-2.5 rounded-2xl text-2xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-[var(--c-fg)]"></span>
+          </div>
+          <p id="questionSubnote" class="text-xs text-[var(--c-muted)] hidden"></p>
+        </div>
+
+        <!-- Two-Step Hint Drawer -->
+        <div id="hintBox" class="hidden rounded-xl border border-l-4 tint-warning px-3.5 py-2.5 space-y-1 animate-pop" style="border-left-color: var(--c-warning);">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-[var(--c-fg)]">
+            <svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="color: var(--c-warning);" aria-hidden="true">
+              <path d="M10 2.5a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9Z" />
+              <path d="M8 16h4M8.8 18h2.4" />
+            </svg>
+            Hint <span id="hintStepLabel">1 of 2</span>
+          </div>
+          <p id="hintText" class="text-xs text-[var(--c-fg)] leading-relaxed"></p>
+        </div>
+
+        <!-- 4 MCQ Option Cards -->
+        <div id="optionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Answer choices"></div>
+
+        <!-- Immediate Feedback Box -->
+        <div id="feedbackBox" class="hidden rounded-2xl border border-l-4 p-4 space-y-2.5 animate-pop" role="status" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="feedbackHeading" class="text-sm sm:text-base font-bold flex items-center gap-1.5"></div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="hintUsedPill" class="hidden text-xs font-medium px-2 py-0.5 rounded-full border border-[var(--c-border)] bg-[var(--c-card)] text-[var(--c-muted)]"></span>
+              <span id="streakPill" class="hidden text-xs font-bold px-2.5 py-0.5 rounded-full border"></span>
+            </div>
+          </div>
+          <p id="feedbackAnswer" class="text-sm text-[var(--c-fg)] leading-relaxed"></p>
+          <p id="feedbackTip" class="text-xs text-[var(--c-muted)] leading-relaxed"></p>
+
+          <!-- Real-World Scale Anchor (LO 1(d)) -->
+          <div id="feedbackAnchor" class="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] px-3 py-2 text-xs text-[var(--c-muted)] flex items-start gap-2">
+            <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--c-primary);" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M10 9v4.5M10 6.5h.01" />
+            </svg>
+            <span><strong class="text-[var(--c-fg)]">Real-world scale:</strong> <span id="feedbackAnchorText"></span></span>
+          </div>
+
+          <!-- Mini 9-Prefix Scale Indicator -->
+          <div class="pt-0.5">
+            <div class="text-xs text-[var(--c-muted)] mb-1.5">Scale position (largest &rarr; smallest):</div>
+            <div id="miniScale" class="flex flex-wrap gap-1"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Action Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <div class="flex items-center gap-2">
+            <button id="hintBtn" type="button"
+              class="tap-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] hover:border-[var(--c-warning)] text-xs sm:text-sm font-semibold text-[var(--c-fg)] cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--c-warning);" aria-hidden="true">
+                <path d="M10 2.5a5 5 0 0 0-3 9v2h6v-2a5 5 0 0 0-3-9Z" />
+                <path d="M8 16h4" />
+              </svg>
+              <span id="hintBtnText">Hint (1/2)</span>
+            </button>
+            <button id="skipBtn" type="button"
+              class="tap-pill px-3 py-2 rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] hover:border-[var(--c-primary)] text-xs sm:text-sm font-medium text-[var(--c-muted)] hover:text-[var(--c-fg)] cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed">
+              Skip
+            </button>
+          </div>
+
+          <button id="nextBtn" type="button" disabled
+            class="primary-btn tap-pill px-5 py-2.5 rounded-xl text-[var(--c-primary-fg)] text-sm font-bold disabled:opacity-35 disabled:cursor-not-allowed disabled:shadow-none cursor-pointer">
+            Next Question &rarr;
+          </button>
+        </div>
+      </section>
+
+      <!-- Mastery Tracker + Session Stats (compact beneath card for effortless mobile reach) -->
+      <section class="glass-card rounded-2xl p-3.5 sm:p-4 space-y-3" aria-label="Progress and mastery">
+        <!-- 4 Mini Stats -->
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="rounded-xl border border-[var(--c-card-line)] bg-[var(--c-bg)] py-2 px-1.5">
+            <div class="text-xs text-[var(--c-muted)]">Score</div>
+            <div id="statScore" class="text-sm sm:text-base font-extrabold tabular-nums text-[var(--c-fg)]">0/0</div>
+          </div>
+          <div class="rounded-xl border border-[var(--c-card-line)] bg-[var(--c-bg)] py-2 px-1.5">
+            <div class="text-xs text-[var(--c-muted)]">Accuracy</div>
+            <div id="statAccuracy" class="text-sm sm:text-base font-extrabold tabular-nums text-[var(--c-fg)]">&mdash;</div>
+          </div>
+          <div class="rounded-xl border border-[var(--c-card-line)] bg-[var(--c-bg)] py-2 px-1.5">
+            <div class="text-xs text-[var(--c-muted)]">Streak</div>
+            <div id="statStreak" class="text-sm sm:text-base font-extrabold tabular-nums text-[var(--c-fg)]">0</div>
+          </div>
+          <div class="rounded-xl border border-[var(--c-card-line)] bg-[var(--c-bg)] py-2 px-1.5">
+            <div class="text-xs text-[var(--c-muted)]">Best</div>
+            <div id="statBest" class="text-sm sm:text-base font-extrabold tabular-nums text-[var(--c-fg)]">0</div>
+          </div>
+        </div>
+
+        <!-- 9-Prefix Mastery Grid -->
+        <div class="space-y-2 pt-0.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-[var(--c-fg)]">Prefix Mastery</span>
+              <span id="masterySummary" class="text-xs font-semibold px-2 py-0.5 rounded-full border border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-muted)] tabular-nums">0 / 9</span>
+            </div>
+            <button id="resetStatsBtn" type="button"
+              class="tap-pill text-xs font-medium text-[var(--c-muted)] hover:text-[var(--c-fg)] underline-offset-2 hover:underline cursor-pointer">
+              Reset stats
+            </button>
+          </div>
+          <div id="masteryRow" class="grid grid-cols-9 gap-1 sm:gap-1.5"></div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--c-muted)]">
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] inline-block"></span>New</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border tint-error inline-block"></span>Needs work</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded border tint-warning inline-block"></span>Learning</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-[var(--c-success)] inline-block"></span>Mastered (3&times;)</span>
+          </div>
+        </div>
+      </section>
+
+      <p id="submodeTip" class="text-xs text-[var(--c-muted)] px-1 pb-2"></p>
+    </main>
+
+    <!-- ===================== 90s CHALLENGE MODE ===================== -->
+    <section id="challengeView" class="hidden space-y-4">
+
+      <!-- PRE-ROUND SETUP -->
+      <div id="challengeSetup" class="max-w-3xl mx-auto space-y-4 animate-pop">
+        <div class="glass-card rounded-2xl p-5 sm:p-7 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl tint-warning border flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--c-warning);">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+                <path d="M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+              </svg>
+            </div>
+            <div class="space-y-1.5 min-w-0">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tint-warning border text-[var(--c-fg)]">
+                90-Second Continuous Sprint
+              </span>
+              <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--c-fg)]">Beat the Clock Challenge</h2>
+              <p class="text-sm text-[var(--c-muted)] leading-relaxed">
+                Answer as many random K323 prefix questions as possible in <strong>90 seconds</strong>.
+                Live encouragement stays on the sides so your eyes stay locked on the next question!
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="playerNameInput" class="block text-xs font-bold text-[var(--c-fg)]">
+                Student Name <span class="font-normal text-[var(--c-muted)]">(for High Score Board)</span>
+              </label>
+              <input id="playerNameInput" type="text" maxlength="24" placeholder="e.g. Alex Tan"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] text-sm text-[var(--c-fg)] placeholder:text-[var(--c-placeholder)] focus:outline-none focus:border-[var(--c-primary)]" />
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="block text-xs font-bold text-[var(--c-fg)]">Difficulty Level</span>
+              <div class="grid grid-cols-3 gap-1 p-1 rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)]" role="group" aria-label="Challenge difficulty">
+                <button type="button" data-cdiff="foundations" class="cdiff-btn tap-pill py-2 sm:py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all">Foundations</button>
+                <button type="button" data-cdiff="standard" class="cdiff-btn tap-pill py-2 sm:py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all">Standard</button>
+                <button type="button" data-cdiff="stretch" class="cdiff-btn tap-pill py-2 sm:py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all">Stretch</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] p-3 space-y-0.5">
+              <div class="font-bold text-[var(--c-fg)]">+1 Point Each</div>
+              <p class="text-[var(--c-muted)]">Instant point on correct answers. Zero negative penalty.</p>
+            </div>
+            <div class="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] p-3 space-y-0.5">
+              <div class="font-bold text-[var(--c-fg)]">Fair Tie-Breaker</div>
+              <p class="text-[var(--c-muted)]">Higher accuracy % breaks ties for the prize spot.</p>
+            </div>
+            <div class="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] p-3 space-y-0.5">
+              <div class="font-bold text-[var(--c-fg)]">Anti-Mash Pause</div>
+              <p class="text-[var(--c-muted)]">Wrong taps pause 0.45s so skill beats random clicking.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+            <span class="text-xs text-[var(--c-muted)] text-center sm:text-left">
+              Keyboard: <kbd class="px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] text-xs">1</kbd>&ndash;<kbd class="px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] text-xs">4</kbd> or <kbd class="px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] text-xs">A</kbd>&ndash;<kbd class="px-1.5 py-0.5 rounded border border-[var(--c-border)] bg-[var(--c-bg)] text-xs">D</kbd>
+            </span>
+            <button id="startChallengeBtn" type="button"
+              class="primary-btn tap-pill w-full sm:w-auto px-6 py-3 rounded-xl text-[var(--c-primary-fg)] text-sm sm:text-base font-extrabold cursor-pointer">
+              Start 90s Challenge &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Class Top 5 High Score Board -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--c-fg)]">High Score Board (Top 5)</h3>
+              <p class="text-xs text-[var(--c-muted)]">Ranked by score, then accuracy % &middot; saved on this device.</p>
+            </div>
+            <button id="clearBoardBtn" type="button"
+              class="tap-pill px-2.5 py-1 rounded-lg border border-[var(--c-border)] hover:border-[var(--c-error)] text-xs font-medium text-[var(--c-muted)] hover:text-[var(--c-fg)] cursor-pointer transition-colors">
+              Clear
+            </button>
+          </div>
+          <div id="leaderboardSetupContainer"></div>
+        </div>
+      </div>
+
+      <!-- ACTIVE 90s ARENA (Desktop 3-col cockpit | Mobile streamlined top HUD + question + slim toast) -->
+      <div id="challengeArena" class="hidden grid grid-cols-1 lg:grid-cols-[195px_1fr_215px] gap-3 sm:gap-4 items-start">
+
+        <!-- MOBILE-ONLY COMPACT HUD (visible below lg) -->
+        <div class="lg:hidden glass-card rounded-2xl px-3.5 py-2.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div>
+                <div class="text-xs text-[var(--c-muted)] leading-none">Score</div>
+                <div id="cmScore" class="text-2xl font-extrabold tabular-nums text-[var(--c-primary)] leading-tight">0</div>
+              </div>
+              <div class="h-7 w-px bg-[var(--c-border)]"></div>
+              <div>
+                <div class="text-xs text-[var(--c-muted)] leading-none">Streak</div>
+                <div id="cmStreak" class="text-lg font-extrabold tabular-nums text-[var(--c-fg)] leading-tight">0</div>
+              </div>
+              <div class="h-7 w-px bg-[var(--c-border)]"></div>
+              <div>
+                <div class="text-xs text-[var(--c-muted)] leading-none">Acc</div>
+                <div id="cmAcc" class="text-sm font-bold tabular-nums text-[var(--c-fg)] leading-tight">&mdash;</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <span id="cmTimerText" class="text-2xl font-extrabold tabular-nums text-[var(--c-fg)]">90.0</span>
+              <span class="text-xs font-semibold text-[var(--c-muted)]">s</span>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--c-bg)] overflow-hidden border border-[var(--c-border)]">
+            <div id="cmTimerBar" class="timer-bar-fill h-full rounded-full bg-[var(--c-primary)]" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- DESKTOP LEFT RAIL: Live Score & SVG Ring Timer -->
+        <aside class="hidden lg:flex lg:flex-col glass-card rounded-2xl p-4 space-y-4" aria-label="Live challenge score">
+          <div class="flex flex-col items-center gap-1 border-b border-[var(--c-card-line)] pb-3.5">
+            <div class="relative w-24 h-24 flex items-center justify-center">
+              <svg viewBox="0 0 100 100" class="w-24 h-24 -rotate-90" aria-hidden="true">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#DCF0EC" stroke-width="8" />
+                <circle id="cTimerRing" class="timer-ring-progress" cx="50" cy="50" r="42" fill="none"
+                  stroke="var(--c-primary)" stroke-width="8" stroke-linecap="round"
+                  stroke-dasharray="263.89" stroke-dashoffset="0" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="cTimerText" class="text-2xl font-extrabold tabular-nums text-[var(--c-fg)] leading-none">90.0</span>
+                <span class="text-xs font-medium text-[var(--c-muted)] mt-0.5">sec</span>
+              </div>
+            </div>
+            <div id="cPlayerLabel" class="text-xs font-semibold px-2.5 py-0.5 rounded-full border border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-fg)] truncate max-w-full">Player</div>
+          </div>
+
+          <div class="text-center border-b border-[var(--c-card-line)] pb-3">
+            <div class="text-xs uppercase tracking-wider font-semibold text-[var(--c-muted)]">Score</div>
+            <div id="cScore" class="text-4xl font-extrabold tabular-nums text-[var(--c-primary)] leading-tight">0</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-center">
+            <div class="rounded-xl border border-[var(--c-card-line)] bg-[var(--c-bg)] p-2">
+              <div class="text-xs text-[var(--c-muted)]">Accuracy</div>
+              <div id="cAccuracy" class="text-sm font-bold tabular-nums text-[var(--c-fg)]">&mdash;</div>
+            </div>
+            <div class="rounded-xl border border-[var(--c-card-line)] bg-[var(--c-bg)] p-2">
+              <div class="text-xs text-[var(--c-muted)]">Streak</div>
+              <div id="cStreak" class="text-sm font-bold tabular-nums text-[var(--c-fg)]">0</div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--c-card-line)] bg-[var(--c-bg)] px-3 py-2 flex items-center justify-between text-xs">
+            <span class="text-[var(--c-muted)]">Pace</span>
+            <span id="cPace" class="font-bold tabular-nums text-[var(--c-fg)]">0/min</span>
+          </div>
+
+          <button id="quitChallengeBtn" type="button"
+            class="tap-pill w-full py-1.5 rounded-xl border border-[var(--c-border)] hover:border-[var(--c-error)] text-xs font-medium text-[var(--c-muted)] hover:text-[var(--c-fg)] cursor-pointer transition-colors">
+            End Early
+          </button>
+        </aside>
+
+        <!-- CENTER ARENA: Rapid Question Card -->
+        <div class="space-y-3 min-w-0">
+          <!-- Desktop-only sleek horizontal progress strip -->
+          <div class="hidden lg:block glass-card rounded-xl px-4 py-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+              <span class="font-semibold text-[var(--c-muted)] uppercase tracking-wide">Time Remaining</span>
+              <span id="cDiffLabel" class="font-semibold text-[var(--c-fg)] capitalize">Standard</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--c-bg)] overflow-hidden border border-[var(--c-border)]">
+              <div id="cTimerBar" class="timer-bar-fill h-full rounded-full bg-[var(--c-primary)]" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Rapid Question Card -->
+          <div id="cQuestionCard" class="glass-card rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="cSubmodeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold tint-primary border text-[var(--c-fg)]">
+                Prefix Names
+              </span>
+              <span id="cQNum" class="text-xs font-semibold text-[var(--c-muted)] tabular-nums">Q1</span>
+            </div>
+
+            <div class="space-y-3">
+              <p id="cPrompt" class="text-base sm:text-lg font-semibold leading-snug text-[var(--c-fg)]"></p>
+              <div id="cHero" class="hidden flex justify-start">
+                <span id="cHeroText"
+                  class="hero-readout inline-flex items-center px-5 py-2.5 rounded-2xl text-2xl sm:text-4xl font-extrabold tracking-tight tabular-nums text-[var(--c-fg)]"></span>
+              </div>
+            </div>
+
+            <div id="cOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3" role="group" aria-label="Challenge answer choices"></div>
+          </div>
+
+          <!-- MOBILE-ONLY Slim Motivation Banner + End Early -->
+          <div class="lg:hidden flex items-center justify-between gap-2">
+            <div id="cmBoostPill" class="flex-1 rounded-xl border tint-primary px-3 py-2 text-xs font-bold text-[var(--c-fg)] truncate">
+              Go! Go! Go!
+            </div>
+            <button id="quitChallengeMobileBtn" type="button"
+              class="tap-pill shrink-0 px-3 py-2 rounded-xl border border-[var(--c-border)] bg-[var(--c-card)] text-xs font-medium text-[var(--c-muted)] cursor-pointer">
+              End
+            </button>
+          </div>
+        </div>
+
+        <!-- DESKTOP RIGHT RAIL: Live Motivation & Quick Feed -->
+        <aside class="hidden lg:flex lg:flex-col glass-card rounded-2xl p-4 space-y-3" aria-live="polite" aria-label="Live motivation">
+          <div class="flex items-center justify-between gap-2 border-b border-[var(--c-card-line)] pb-2">
+            <span class="text-xs font-bold uppercase tracking-wide text-[var(--c-muted)]">Live Boost</span>
+            <span id="cHotBadge" class="hidden pulse-soft text-xs font-bold px-2 py-0.5 rounded-full tint-warning border text-[var(--c-fg)]">On Fire</span>
+          </div>
+
+          <div id="cMainBoost" class="rounded-xl border tint-primary px-3 py-3 text-center space-y-1">
+            <div id="cBoostTitle" class="text-sm font-extrabold text-[var(--c-fg)]">Go! Go! Go!</div>
+            <div id="cBoostSub" class="text-xs text-[var(--c-muted)] leading-snug">Eyes on the next question.</div>
+          </div>
+
+          <div id="cFeed" class="space-y-1.5"></div>
+        </aside>
+      </div>
+
+      <!-- END-OF-ROUND SUMMARY -->
+      <div id="challengeSummary" class="hidden max-w-3xl mx-auto space-y-4 animate-pop">
+        <div class="glass-card rounded-2xl p-6 sm:p-8 text-center space-y-4">
+          <div id="cNewRecordBadge" class="hidden pulse-soft inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold tint-success border text-[var(--c-fg)]">
+            <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--c-success);" aria-hidden="true">
+              <path d="M10 2l2.4 5 5.6.8-4 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4-3.9 5.6-.8L10 2Z" />
+            </svg>
+            New High Score!
+          </div>
+
+          <div class="space-y-1">
+            <div class="text-xs uppercase tracking-widest font-bold text-[var(--c-muted)]">Time's Up!</div>
+            <h2 id="cFinalName" class="text-xl sm:text-2xl font-extrabold text-[var(--c-fg)]">Great Sprint!</h2>
+          </div>
+
+          <div class="py-1">
+            <div class="text-xs font-medium text-[var(--c-muted)]">Final Score in 90s</div>
+            <div id="cFinalScore" class="text-6xl sm:text-7xl font-extrabold tabular-nums text-[var(--c-primary)] leading-none mt-1">0</div>
+            <p id="cFinalVerdict" class="text-sm text-[var(--c-muted)] mt-2 max-w-md mx-auto"></p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto">
+            <div class="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] p-3">
+              <div class="text-xs text-[var(--c-muted)]">Attempted</div>
+              <div id="cFinalAttempted" class="text-lg font-extrabold tabular-nums text-[var(--c-fg)]">0</div>
+            </div>
+            <div class="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] p-3">
+              <div class="text-xs text-[var(--c-muted)]">Accuracy</div>
+              <div id="cFinalAcc" class="text-lg font-extrabold tabular-nums text-[var(--c-fg)]">0%</div>
+            </div>
+            <div class="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] p-3">
+              <div class="text-xs text-[var(--c-muted)]">Best Streak</div>
+              <div id="cFinalStreak" class="text-lg font-extrabold tabular-nums text-[var(--c-fg)]">0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-2.5 pt-2">
+            <button id="cPlayAgainBtn" type="button"
+              class="primary-btn tap-pill px-6 py-2.5 rounded-xl text-[var(--c-primary-fg)] text-sm font-bold cursor-pointer">
+              Play Again (90s)
+            </button>
+            <button id="cSendMissedBtn" type="button"
+              class="tap-pill hidden px-4 py-2.5 rounded-xl border tint-error text-sm font-semibold text-[var(--c-fg)] hover:opacity-90 cursor-pointer transition-opacity">
+              Practice Missed (<span id="cMissedCount">0</span>)
+            </button>
+            <button id="cChangeSetupBtn" type="button"
+              class="tap-pill px-4 py-2.5 rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] hover:border-[var(--c-primary)] text-sm font-medium text-[var(--c-fg)] cursor-pointer transition-colors">
+              Change Name / Level
+            </button>
+          </div>
+        </div>
+
+        <div id="cRecapCard" class="hidden glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold text-[var(--c-fg)]">Quick Recap of Missed Questions</h3>
+          <div id="cRecapList" class="divide-y divide-[var(--c-card-line)]"></div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 sm:p-5 space-y-3">
+          <h3 class="text-sm font-bold text-[var(--c-fg)]">High Score Board (Top 5)</h3>
+          <div id="leaderboardSummaryContainer"></div>
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      // ----- K323 Syllabus Prefixes (Topic 1, LO 1(c), p. 10) + LO 1(d) Anchors -----
+      const PREFIXES = [
+        { name: 'tera',  symbol: 'T', exp: 12, decimal: '1 000 000 000 000', plain: 'one trillion',  anchor: '1 TB hard drive, or a large city’s hourly electricity use (~10¹² J).' },
+        { name: 'giga',  symbol: 'G', exp: 9,  decimal: '1 000 000 000',     plain: 'one billion',   anchor: 'Wi-Fi & 5G signals operate at GHz frequencies (~2.4–5 GHz).' },
+        { name: 'mega',  symbol: 'M', exp: 6,  decimal: '1 000 000',         plain: 'one million',   anchor: 'FM radio waves (~100 MHz) or a power station output (hundreds of MW).' },
+        { name: 'kilo',  symbol: 'k', exp: 3,  decimal: '1 000',             plain: 'one thousand',  anchor: 'Width of Singapore (~50 km) or an electric kettle (~2 kW).' },
+        { name: 'deci',  symbol: 'd', exp: -1, decimal: '0.1',               plain: 'one tenth',     anchor: 'Height of a mug or width of your palm (~1 dm = 10 cm).' },
+        { name: 'centi', symbol: 'c', exp: -2, decimal: '0.01',              plain: 'one hundredth', anchor: 'Width of a fingernail (~1 cm) or standard school ruler markings.' },
+        { name: 'milli', symbol: 'm', exp: -3, decimal: '0.001',             plain: 'one thousandth',anchor: 'Thickness of a credit card (~1 mm) or an LED current (~15 mA).' },
+        { name: 'micro', symbol: 'µ', exp: -6, decimal: '0.000 001',         plain: 'one millionth', anchor: 'Diameter of a red blood cell (~7 µm); a human hair is ~70 µm.' },
+        { name: 'nano',  symbol: 'n', exp: -9, decimal: '0.000 000 001',     plain: 'one billionth', anchor: 'Visible light wavelength (~400–700 nm); a typical atom is ~0.1 nm.' }
+      ];
+
+      const SUBMODE_META = {
+        prefix:  { label: 'Prefix Names',  tip: 'Tip: Above kilo and below milli, exponents jump in steps of 3. Only deci (10⁻¹) and centi (10⁻²) sit in steps of 1.' },
+        symbol:  { label: 'Symbols',       tip: 'Exam trap: Case matters! M (mega) ≠ m (milli), k (kilo) ≠ K (kelvin), and always write Greek µ rather than u.' },
+        factor:  { label: 'Factors',       tip: 'Tip: k, M, G, T have positive exponents (bigger than 1); d, c, m, µ, n have negative exponents (smaller than 1).' },
+        convert: { label: 'Convert to SI', tip: 'Tip: Swap the prefix for its power of 10, then convert to standard form (1 ≤ a < 10). Stretch level adds prefix-to-prefix & area/volume!' },
+        mixed:   { label: 'Mixed Practice',tip: 'Mixed mode cycles across all four sub-modes and favours any prefix flagged as a weak spot.' }
+      };
+
+      const QUANTITIES = [
+        { quantity: 'length',     unit: 'm',  unitName: 'metre',    prefixes: ['T','G','M','k','d','c','m','µ','n'], siOffset: 0 },
+        { quantity: 'time',       unit: 's',  unitName: 'second',   prefixes: ['k','m','µ','n'],                     siOffset: 0 },
+        { quantity: 'current',    unit: 'A',  unitName: 'ampere',   prefixes: ['k','m','µ','n'],                     siOffset: 0 },
+        { quantity: 'voltage',    unit: 'V',  unitName: 'volt',     prefixes: ['M','k','m','µ'],                     siOffset: 0 },
+        { quantity: 'energy',     unit: 'J',  unitName: 'joule',    prefixes: ['T','G','M','k','m'],                 siOffset: 0 },
+        { quantity: 'power',      unit: 'W',  unitName: 'watt',     prefixes: ['T','G','M','k','m','µ'],             siOffset: 0 },
+        { quantity: 'frequency',  unit: 'Hz', unitName: 'hertz',    prefixes: ['T','G','M','k'],                     siOffset: 0 },
+        { quantity: 'resistance', unit: 'Ω',  unitName: 'ohm',      prefixes: ['G','M','k','m'],                     siOffset: 0 },
+        { quantity: 'pressure',   unit: 'Pa', unitName: 'pascal',   prefixes: ['G','M','k','d','c','m'],             siOffset: 0 },
+        { quantity: 'mass',       unit: 'kg', unitName: 'kilogram', prefixes: ['m','µ'], baseUnitSymbol: 'g',        siOffset: -3 }
+      ];
+
+      const P2P_PAIRS = [
+        { from: 'M', to: 'k', unit: 'W',  quantity: 'power' },
+        { from: 'G', to: 'M', unit: 'Hz', quantity: 'frequency' },
+        { from: 'T', to: 'G', unit: 'J',  quantity: 'energy' },
+        { from: 'k', to: 'M', unit: 'Ω',  quantity: 'resistance' },
+        { from: 'k', to: 'c', unit: 'm',  quantity: 'length' },
+        { from: 'c', to: 'm', unit: 'm',  quantity: 'length' },
+        { from: 'm', to: 'c', unit: 'm',  quantity: 'length' },
+        { from: 'm', to: 'µ', unit: 'A',  quantity: 'current' },
+        { from: 'µ', to: 'n', unit: 's',  quantity: 'time' },
+        { from: 'n', to: 'µ', unit: 'm',  quantity: 'wavelength' },
+        { from: 'm', to: 'µ', unit: 's',  quantity: 'time' },
+        { from: 'd', to: 'c', unit: 'm',  quantity: 'length' },
+        { from: 'M', to: 'k', unit: 'V',  quantity: 'voltage' }
+      ];
+
+      const AREA_VOL_SPECS = [
+        { prefix: 'c', unit: 'm', dim: 2, label: 'area' },
+        { prefix: 'm', unit: 'm', dim: 2, label: 'area' },
+        { prefix: 'k', unit: 'm', dim: 2, label: 'area' },
+        { prefix: 'c', unit: 'm', dim: 3, label: 'volume' },
+        { prefix: 'm', unit: 'm', dim: 3, label: 'volume' }
+      ];
+
+      const RELATIVE_COMPARISONS = [
+        { base: 'n', mul: 3,  ans: 'µ', text: '1 000× larger than nano' },
+        { base: 'µ', mul: 3,  ans: 'm', text: '1 000× larger than micro' },
+        { base: 'k', mul: 3,  ans: 'M', text: '1 000× larger than kilo' },
+        { base: 'M', mul: 3,  ans: 'G', text: '1 000× larger than mega' },
+        { base: 'G', mul: 3,  ans: 'T', text: '1 000× larger than giga' },
+        { base: 'T', mul: -3, ans: 'G', text: '1 000× smaller than tera' },
+        { base: 'G', mul: -3, ans: 'M', text: '1 000× smaller than giga' },
+        { base: 'M', mul: -3, ans: 'k', text: '1 000× smaller than mega' },
+        { base: 'm', mul: -3, ans: 'µ', text: '1 000× smaller than milli' },
+        { base: 'µ', mul: -3, ans: 'n', text: '1 000× smaller than micro' },
+        { base: 'c', mul: 1,  ans: 'd', text: '10× larger than centi' },
+        { base: 'd', mul: -1, ans: 'c', text: '10× smaller than deci' },
+        { base: 'm', mul: 1,  ans: 'c', text: '10× larger than milli' },
+        { base: 'c', mul: -1, ans: 'm', text: '10× smaller than centi' }
+      ];
+
+      const SYMBOL_TRAPS = {
+        T: ['t', 'G', 'M', 'k'],
+        G: ['g', 'M', 'T', 'k'],
+        M: ['m', 'µ', 'G', 'k'],
+        k: ['K', 'c', 'm', 'M'],
+        d: ['D', 'c', 'm', 'n'],
+        c: ['C', 'd', 'm', 'k'],
+        m: ['M', 'µ', 'n', 'd'],
+        'µ': ['u', 'm', 'n', 'M'],
+        n: ['N', 'µ', 'm', 'd']
+      };
+
+      const PRAISE_MESSAGES = [
+        'Spot on! Keep that momentum going!',
+        'Nailed it! You know your prefixes well.',
+        'Awesome work — K323 exam-ready!',
+        'Correct! Sharp thinking.',
+        'Brilliant! Another one locked in.',
+        'You got it! Making great progress.',
+        'Clean answer! Keep drilling.'
+      ];
+
+      const SPEED_BOOSTS = [
+        { t: 'Boom! +1', s: 'Keep that rhythm!' },
+        { t: 'Nice one!', s: 'Straight into the next!' },
+        { t: 'Sharp!', s: 'You’re flying through!' },
+        { t: 'Spot on!', s: 'Accuracy + speed!' },
+        { t: 'Yes! +1', s: 'Locked in!' },
+        { t: 'Rapid fire!', s: 'Stay focused!' }
+      ];
+
+      const STREAK_MILESTONES = {
+        3: '3 in a row — warming up!',
+        5: '5 streak — on a roll!',
+        10: '10 streak — prefix pro!',
+        15: '15 streak — unstoppable!',
+        20: '20 streak — physics legend!'
+      };
+
+      const SUPER_MAP = {
+        '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³',
+        '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
+      };
+      const LB_KEY = 'k323_prefix_leaderboard_90s_v1';
+      const CHALLENGE_DURATION_MS = 90000;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 42; // 263.89
+
+      // ----- Formatting & Math Helpers (pure integer arithmetic) -----
+      function toSup(n) { return String(n).split('').map(ch => SUPER_MAP[ch] ?? ch).join(''); }
+      function formatFactor(exp) { return `× 10${toSup(exp)}`; }
+      function formatPow10(exp)  { return `10${toSup(exp)}`; }
+      function formatSci(mStr, exp) { return `${mStr} × 10${toSup(exp)}`; }
+      function normalizeExact(intVal, decPlaces, powerOffset) {
+        const s = String(intVal);
+        const shift = s.length - 1;
+        const normExp = -decPlaces + powerOffset + shift;
+        let trimmed = s.replace(/0+$/, '');
+        if (!trimmed) trimmed = '0';
+        const mantissaStr = trimmed.length === 1 ? trimmed : `${trimmed[0]}.${trimmed.slice(1)}`;
+        return { mantissaStr, normExp };
+      }
+      function formatPlainValue(intVal, decPlaces) {
+        if (decPlaces === 0) return String(intVal);
+        const s = String(intVal).padStart(decPlaces + 1, '0');
+        const idx = s.length - decPlaces;
+        return `${s.slice(0, idx)}.${s.slice(idx)}`;
+      }
+      function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+      function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+      function bySymbol(sym) { return PREFIXES.find(p => p.symbol === sym); }
+      function makeOptions(correctVal, candidatePool, targetCount = 4) {
+        const chosen = [correctVal];
+        for (const item of candidatePool) {
+          if (chosen.length >= targetCount) break;
+          if (item !== correctVal && !chosen.includes(item)) chosen.push(item);
+        }
+        return shuffle(chosen);
+      }
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // ----- Lightweight Theme-Aware Confetti Burst -----
+      function launchConfetti(intensity = 34) {
+        if (typeof window === 'undefined') return;
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const canvas = document.getElementById('confettiCanvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width = window.innerWidth;
+        const h = canvas.height = window.innerHeight;
+        const cs = getComputedStyle(document.documentElement);
+        const palette = ['#ADDBC4', '#8FD2C8', '#77B1BC', '#2B4753', '#3F4E53', '#169B73', '#D9822B'];
+        if (!palette.length) return;
+
+        const particles = Array.from({ length: intensity }, () => ({
+          x: w * (0.25 + Math.random() * 0.5),
+          y: h * 0.22,
+          vx: (Math.random() - 0.5) * 9,
+          vy: -(3 + Math.random() * 6),
+          size: 4 + Math.random() * 4.5,
+          color: pick(palette),
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.25,
+          life: 1
+        }));
+
+        let rafId = null;
+        function frame() {
+          ctx.clearRect(0, 0, w, h);
+          let alive = 0;
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.22;
+            p.vx *= 0.99;
+            p.rot += p.vr;
+            p.life -= 0.017;
+            if (p.life <= 0 || p.y > h + 20) continue;
+            alive++;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            ctx.restore();
+          }
+          if (alive > 0) rafId = requestAnimationFrame(frame);
+          else ctx.clearRect(0, 0, w, h);
+        }
+        if (rafId) cancelAnimationFrame(rafId);
+        frame();
+      }
+
+      // ----- State -----
+      function createInitialMastery() {
+        const m = {};
+        PREFIXES.forEach(p => {
+          m[p.symbol] = { seen: 0, correct: 0, wrong: 0, streak: 0, weight: 1, needsWork: false };
+        });
+        return m;
+      }
+
+      const state = {
+        mode: 'practice',
+        submode: 'prefix',
+        difficulty: 'standard',
+        reviewingMissed: false,
+        missedQueue: [],
+        currentQuestion: null,
+        answered: false,
+        hintLevel: 0,
+        lastKey: '',
+        mastery: createInitialMastery(),
+        stats: {
+          prefix:  { correct: 0, total: 0, streak: 0, best: 0 },
+          symbol:  { correct: 0, total: 0, streak: 0, best: 0 },
+          factor:  { correct: 0, total: 0, streak: 0, best: 0 },
+          convert: { correct: 0, total: 0, streak: 0, best: 0 },
+          mixed:   { correct: 0, total: 0, streak: 0, best: 0 }
+        },
+        challenge: {
+          difficulty: 'standard',
+          playerName: '',
+          running: false,
+          locked: false,
+          endTime: 0,
+          startTime: 0,
+          timerId: null,
+          lockTimeout: null,
+          score: 0,
+          attempted: 0,
+          streak: 0,
+          bestStreak: 0,
+          currentQuestion: null,
+          lastKey: '',
+          missed: [],
+          feed: [],
+          announced45: false,
+          announced30: false,
+          announced10: false,
+          announced5: false
+        }
+      };
+
+      // ----- Adaptive Weighted Picker -----
+      function pickPrefixWeighted(allowedSymbols) {
+        const pool = allowedSymbols ? PREFIXES.filter(p => allowedSymbols.includes(p.symbol)) : PREFIXES;
+        const totalWeight = pool.reduce((sum, p) => sum + (state.mastery[p.symbol]?.weight || 1), 0);
+        let r = Math.random() * totalWeight;
+        for (const p of pool) {
+          r -= (state.mastery[p.symbol]?.weight || 1);
+          if (r <= 0) return p;
+        }
+        return pool[pool.length - 1];
+      }
+
+      function recordMastery(symbol, isCorrect) {
+        const m = state.mastery[symbol];
+        if (!m) return;
+        m.seen += 1;
+        if (isCorrect) {
+          m.correct += 1;
+          m.streak += 1;
+          if (m.streak >= 3) { m.weight = 1; m.needsWork = false; }
+          else if (m.needsWork) { m.weight = Math.max(1.8, m.weight - 1.1); }
+        } else {
+          m.wrong += 1;
+          m.streak = 0;
+          m.needsWork = true;
+          m.weight = Math.min(8, m.weight + 2.8);
+        }
+      }
+
+      function getSizeHint(exp) {
+        return exp > 0
+          ? 'This prefix makes a unit larger than the base unit (positive exponent).'
+          : 'This prefix makes a unit smaller than the base unit (negative exponent).';
+      }
+      function getStepHint(exp) {
+        return Math.abs(exp) <= 2
+          ? 'It is one of the two special small prefixes NOT in steps of 3 (deci or centi).'
+          : `Its exponent is a multiple of 3 (${exp > 0 ? '+3, +6, +9, or +12' : '−3, −6, or −9'}).`;
+      }
+
+      // ----- Question Generators -----
+      function generatePrefixNameQ(diff, weighted = true) {
+        if (diff === 'stretch' && Math.random() < 0.3) {
+          const rel = pick(RELATIVE_COMPARISONS);
+          const target = bySymbol(rel.ans);
+          const others = shuffle(PREFIXES.filter(x => x.name !== target.name).map(x => x.name));
+          return {
+            key: `prefix:rel:${rel.base}:${rel.mul}`,
+            submodeLabel: 'Prefix Names',
+            prompt: 'Which prefix matches this comparison?',
+            hero: rel.text,
+            subnote: 'Compare the exponents of the two prefixes.',
+            options: makeOptions(target.name, others),
+            correct: target.name,
+            prefixSymbol: target.symbol,
+            hints: [
+              `Start at ${bySymbol(rel.base).name} (${formatPow10(bySymbol(rel.base).exp)}).`,
+              `Add ${rel.mul > 0 ? '+' + rel.mul : rel.mul} to the exponent to find the target prefix.`
+            ],
+            answerLine: `${rel.text} is ${target.name} (${target.symbol}, ${formatFactor(target.exp)}).`,
+            tip: `${bySymbol(rel.base).exp} ${rel.mul >= 0 ? '+ ' + rel.mul : '− ' + Math.abs(rel.mul)} = ${target.exp}, which is ${target.name} (${target.symbol}).`
+          };
+        }
+
+        const p = weighted ? pickPrefixWeighted() : pick(PREFIXES);
+        const variants = diff === 'foundations' ? ['fromSymbol', 'fromFactor'] : ['fromSymbol', 'fromFactor', 'fromUsage', 'fromPlain'];
+        const variant = pick(variants);
+        const otherNames = shuffle(
+          PREFIXES
+            .filter(x => x.name !== p.name)
+            .sort((a, b) => Math.abs(a.exp - p.exp) - Math.abs(b.exp - p.exp))
+            .slice(0, 6)
+            .map(x => x.name)
+        );
+        const options = makeOptions(p.name, otherNames);
+
+        if (variant === 'fromSymbol') {
+          return {
+            key: `prefix:sym:${p.symbol}`,
+            submodeLabel: 'Prefix Names',
+            prompt: 'Which prefix matches this symbol?',
+            hero: p.symbol,
+            subnote: 'Choose the exact prefix name.',
+            options, correct: p.name, prefixSymbol: p.symbol,
+            hints: [getSizeHint(p.exp), getStepHint(p.exp)],
+            answerLine: `The symbol "${p.symbol}" stands for ${p.name} (${formatFactor(p.exp)}).`,
+            tip: p.symbol === 'µ'
+              ? 'The Greek letter µ (mu) represents micro (× 10⁻⁶).'
+              : p.symbol === 'M'
+                ? 'Uppercase M is mega (× 10⁶); lowercase m is milli (× 10⁻³).'
+                : `Quick check: ${p.name} (${p.symbol}) = ${formatFactor(p.exp)} = ${p.decimal}.`
+          };
+        }
+        if (variant === 'fromFactor') {
+          return {
+            key: `prefix:fac:${p.exp}`,
+            submodeLabel: 'Prefix Names',
+            prompt: 'Which prefix represents this multiplying factor?',
+            hero: formatFactor(p.exp),
+            subnote: '',
+            options, correct: p.name, prefixSymbol: p.symbol,
+            hints: [getSizeHint(p.exp), `Its symbol is "${p.symbol}".`],
+            answerLine: `${formatFactor(p.exp)} corresponds to ${p.name} (${p.symbol}).`,
+            tip: Math.abs(p.exp) <= 2
+              ? 'deci (10⁻¹) and centi (10⁻²) sit in steps of 1 — all other K323 prefixes jump by 3.'
+              : `${p.exp > 0 ? 'Positive' : 'Negative'} exponent means ${p.exp > 0 ? 'larger' : 'smaller'} than 1.`
+          };
+        }
+        if (variant === 'fromUsage') {
+          const sampleUnit = pick(['m', 's', 'A', 'V', 'W', 'Hz', 'J']);
+          const sampleVal = pick([2, 5, 12, 25, 450, 3.5]);
+          return {
+            key: `prefix:use:${p.symbol}:${sampleUnit}`,
+            submodeLabel: 'Prefix Names',
+            prompt: `In the measurement below, what is the name of the prefix "${p.symbol}"?`,
+            hero: `${sampleVal} ${p.symbol}${sampleUnit}`,
+            subnote: `The base unit here is "${sampleUnit}".`,
+            options, correct: p.name, prefixSymbol: p.symbol,
+            hints: [`Ignore "${sampleUnit}" and focus only on "${p.symbol}".`, getSizeHint(p.exp)],
+            answerLine: `In ${sampleVal} ${p.symbol}${sampleUnit}, "${p.symbol}" stands for ${p.name} (${formatFactor(p.exp)}).`,
+            tip: `So ${sampleVal} ${p.symbol}${sampleUnit} = ${sampleVal} ${formatFactor(p.exp)} ${sampleUnit}.`
+          };
+        }
+        const plainPick = weighted
+          ? pickPrefixWeighted(PREFIXES.filter(x => Math.abs(x.exp) <= 6).map(x => x.symbol))
+          : pick(PREFIXES.filter(x => Math.abs(x.exp) <= 6));
+        const plainOthers = shuffle(PREFIXES.filter(x => x.name !== plainPick.name).map(x => x.name));
+        return {
+          key: `prefix:plain:${plainPick.name}`,
+          submodeLabel: 'Prefix Names',
+          prompt: `Which prefix means ${plainPick.plain} of a unit?`,
+          hero: plainPick.decimal,
+          subnote: '',
+          options: makeOptions(plainPick.name, plainOthers),
+          correct: plainPick.name, prefixSymbol: plainPick.symbol,
+          hints: [`Rewrite ${plainPick.decimal} as a power of 10.`, `It equals ${formatPow10(plainPick.exp)}.`],
+          answerLine: `${plainPick.decimal} (${formatFactor(plainPick.exp)}) is ${plainPick.name} (${plainPick.symbol}).`,
+          tip: `Count the decimal places or zeros carefully: ${plainPick.decimal} = ${formatPow10(plainPick.exp)}.`
+        };
+      }
+
+      function generateSymbolQ(diff, weighted = true) {
+        const p = weighted ? pickPrefixWeighted() : pick(PREFIXES);
+        const variants = diff === 'foundations' ? ['fromName', 'fromFactor'] : ['fromName', 'fromFactor', 'inQuantity'];
+        const variant = pick(variants);
+        const traps = SYMBOL_TRAPS[p.symbol] || [];
+        const fallback = shuffle(PREFIXES.filter(x => x.symbol !== p.symbol).map(x => x.symbol));
+        const orderedPool = [...traps, ...fallback];
+        const options = makeOptions(p.symbol, orderedPool);
+
+        const caseHint = p.symbol === 'µ'
+          ? 'Watch out! In exams, micro uses a Greek letter — NOT the plain letter "u".'
+          : (p.symbol === 'M' || p.symbol === 'G' || p.symbol === 'T')
+            ? 'Large prefixes mega, giga, and tera all use UPPERCASE symbols.'
+            : 'kilo, deci, centi, milli, and nano all use lowercase symbols.';
+
+        if (variant === 'fromName') {
+          return {
+            key: `symbol:name:${p.name}`,
+            submodeLabel: 'Symbols',
+            prompt: `What is the exact symbol for the prefix "${p.name}"?`,
+            hero: p.name,
+            subnote: 'Pay close attention to uppercase vs lowercase.',
+            options, correct: p.symbol, prefixSymbol: p.symbol,
+            hints: [caseHint, `${p.name} represents ${formatFactor(p.exp)}.`],
+            answerLine: `The exact symbol for ${p.name} is "${p.symbol}" (${formatFactor(p.exp)}).`,
+            tip: p.symbol === 'µ'
+              ? 'Always write the Greek letter µ (mu) in exams — "u" is only a keyboard substitute.'
+              : p.symbol === 'k'
+                ? 'Lowercase k is kilo (× 10³). Uppercase K is kelvin (temperature).'
+                : `Full mapping: ${p.name} (${p.symbol}) = ${formatFactor(p.exp)}.`
+          };
+        }
+        if (variant === 'fromFactor') {
+          return {
+            key: `symbol:fac:${p.exp}`,
+            submodeLabel: 'Symbols',
+            prompt: 'Which prefix symbol represents this factor?',
+            hero: formatFactor(p.exp),
+            subnote: 'Watch out for look-alike letters!',
+            options, correct: p.symbol, prefixSymbol: p.symbol,
+            hints: [`First name the prefix for ${formatFactor(p.exp)}.`, caseHint],
+            answerLine: `${formatFactor(p.exp)} is ${p.name}, written with symbol "${p.symbol}".`,
+            tip: p.symbol === 'µ'
+              ? 'Do not confuse µ (micro, × 10⁻⁶) with m (milli, × 10⁻³) or plain u.'
+              : `Memorise together: ${p.name} → ${p.symbol} → ${formatFactor(p.exp)}.`
+          };
+        }
+        const unitMap = { m: 'metre', s: 'second', A: 'ampere', V: 'volt', W: 'watt', J: 'joule', Hz: 'hertz' };
+        const sampleUnit = pick(Object.keys(unitMap));
+        const sampleVal = pick([3, 4.5, 8, 15, 200]);
+        const unitCorrect = `${sampleVal} ${p.symbol}${sampleUnit}`;
+        const unitPool = orderedPool.map(sym => `${sampleVal} ${sym}${sampleUnit}`);
+        return {
+          key: `symbol:qty:${p.name}:${sampleUnit}`,
+          submodeLabel: 'Symbols',
+          prompt: `How should "${sampleVal} ${p.name}${unitMap[sampleUnit]}" be written using symbols?`,
+          hero: null,
+          subnote: 'Check both the prefix symbol and its letter case.',
+          options: makeOptions(unitCorrect, unitPool),
+          correct: unitCorrect, prefixSymbol: p.symbol,
+          hints: [`Focus on the prefix "${p.name}".`, caseHint],
+          answerLine: `Correct notation: ${unitCorrect} (prefix ${p.name} = "${p.symbol}").`,
+          tip: p.symbol === 'µ'
+            ? 'In written physics exams, always use Greek µ (mu), not u.'
+            : `Case matters: ${p.name} always uses "${p.symbol}".`
+        };
+      }
+
+      function generateFactorQ(diff, weighted = true) {
+        if (diff === 'stretch' && Math.random() < 0.35) {
+          const av = pick(AREA_VOL_SPECS);
+          const p = bySymbol(av.prefix);
+          const totalExp = p.exp * av.dim;
+          const unitPow = `${av.unit}${toSup(av.dim)}`;
+          const srcUnit = `${av.prefix}${unitPow}`;
+          const correct = `${formatPow10(totalExp)} ${unitPow}`;
+          const distractorExps = shuffle([
+            p.exp, -totalExp, totalExp + av.dim, totalExp - av.dim, p.exp * (av.dim === 2 ? 3 : 2)
+          ]).filter(e => e !== totalExp && e !== 0);
+          return {
+            key: `factor:av:${srcUnit}`,
+            submodeLabel: 'Factors',
+            prompt: `1 ${srcUnit} is equal to:`,
+            hero: `1 ${srcUnit} = ?`,
+            subnote: `Remember to apply the power (${av.dim}) to the prefix too!`,
+            options: makeOptions(correct, distractorExps.map(e => `${formatPow10(e)} ${unitPow}`)),
+            correct, prefixSymbol: p.symbol,
+            hints: [
+              `First find 1 ${av.prefix}${av.unit} in ${av.unit} (it is ${formatPow10(p.exp)} ${av.unit}).`,
+              `Raise that factor to the power of ${av.dim}: (${formatPow10(p.exp)})${toSup(av.dim)}.`
+            ],
+            answerLine: `1 ${srcUnit} = (${formatPow10(p.exp)} ${av.unit})${toSup(av.dim)} = ${correct}.`,
+            tip: `Common K323 trap: when converting ${av.label}, multiply the prefix exponent by ${av.dim}: ${p.exp} × ${av.dim} = ${totalExp}.`
+          };
+        }
+
+        const p = weighted ? pickPrefixWeighted() : pick(PREFIXES);
+        const variants = diff === 'foundations' ? ['fromNameSym'] : ['fromNameSym', 'fromSymOnly', 'inUnit'];
+        const variant = pick(variants);
+        const expCandidates = shuffle([
+          -p.exp, p.exp + 3, p.exp - 3, p.exp + 1, p.exp - 1, p.exp + 2, p.exp - 2
+        ]).filter(e => e !== p.exp && e !== 0 && e >= -12 && e <= 12);
+
+        const factorCorrect = formatFactor(p.exp);
+        const factorPool = expCandidates.map(formatFactor);
+
+        if (variant === 'fromNameSym') {
+          return {
+            key: `factor:ns:${p.symbol}`,
+            submodeLabel: 'Factors',
+            prompt: 'What is the multiplying factor for this prefix?',
+            hero: `${p.name} (${p.symbol})`,
+            subnote: '',
+            options: makeOptions(factorCorrect, factorPool),
+            correct: factorCorrect, prefixSymbol: p.symbol,
+            hints: [getSizeHint(p.exp), getStepHint(p.exp)],
+            answerLine: `${p.name} (${p.symbol}) has a factor of ${factorCorrect} (${p.decimal}).`,
+            tip: p.exp > 0
+              ? `${p.name} makes a unit larger, so its exponent is positive (+${p.exp}).`
+              : `${p.name} makes a unit smaller, so its exponent is negative (${p.exp}).`
+          };
+        }
+        if (variant === 'fromSymOnly') {
+          return {
+            key: `factor:s:${p.symbol}`,
+            submodeLabel: 'Factors',
+            prompt: 'Which multiplying factor matches this prefix symbol?',
+            hero: p.symbol,
+            subnote: 'Check the sign and exact power of 10.',
+            options: makeOptions(factorCorrect, factorPool),
+            correct: factorCorrect, prefixSymbol: p.symbol,
+            hints: [`The symbol "${p.symbol}" stands for ${p.name}.`, getSizeHint(p.exp)],
+            answerLine: `"${p.symbol}" means ${p.name}, which is ${factorCorrect}.`,
+            tip: p.symbol === 'M'
+              ? 'Watch capital M: mega is × 10⁶, not × 10⁻³!'
+              : p.symbol === 'm'
+                ? 'Watch lowercase m: milli is × 10⁻³, not × 10⁶!'
+                : `Decimal form: ${p.decimal}.`
+          };
+        }
+        const uSym = pick(['m', 's', 'A', 'V', 'W', 'J']);
+        const unitCorrect = `${formatPow10(p.exp)} ${uSym}`;
+        return {
+          key: `factor:u:${p.symbol}:${uSym}`,
+          submodeLabel: 'Factors',
+          prompt: `1 ${p.symbol}${uSym} is equal to:`,
+          hero: `1 ${p.symbol}${uSym} = ?`,
+          subnote: '',
+          options: makeOptions(unitCorrect, expCandidates.map(e => `${formatPow10(e)} ${uSym}`)),
+          correct: unitCorrect, prefixSymbol: p.symbol,
+          hints: [`"${p.symbol}" stands for ${p.name}.`, `Replace "${p.symbol}" directly with its power of 10.`],
+          answerLine: `1 ${p.symbol}${uSym} = ${unitCorrect} (since ${p.name} = ${formatFactor(p.exp)}).`,
+          tip: `Swap "${p.symbol}" directly with "${formatFactor(p.exp)}".`
+        };
+      }
+
+      function generateConvertQ(diff, weighted = true) {
+        if (diff === 'stretch') {
+          const roll = Math.random();
+          if (roll < 0.35) {
+            const pair = pick(P2P_PAIRS);
+            const pf = bySymbol(pair.from);
+            const pt = bySymbol(pair.to);
+            const isDec = Math.random() < 0.45;
+            const intVal = isDec ? randInt(11, 89) : randInt(2, 9) * (Math.random() < 0.4 ? 10 : 1);
+            const decPlaces = isDec ? 1 : 0;
+            const rawExp = pf.exp - pt.exp;
+            const { mantissaStr, normExp } = normalizeExact(intVal, decPlaces, rawExp);
+            const displayVal = formatPlainValue(intVal, decPlaces);
+            const correctStr = `${formatSci(mantissaStr, normExp)} ${pair.to}${pair.unit}`;
+            const distractorExps = [-normExp, normExp + 1, normExp - 1, normExp + 3, normExp - 3, normExp + 2, normExp - 2].filter(e => e !== normExp);
+            return {
+              key: `conv:p2p:${pair.from}:${pair.to}:${displayVal}`,
+              submodeLabel: 'Convert to SI',
+              prompt: `Convert this ${pair.quantity} from ${pair.from}${pair.unit} to ${pair.to}${pair.unit}:`,
+              hero: `${displayVal} ${pair.from}${pair.unit}`,
+              subnote: `Express in standard form (${pair.to}${pair.unit}).`,
+              options: makeOptions(correctStr, distractorExps.map(e => `${formatSci(mantissaStr, e)} ${pair.to}${pair.unit}`)),
+              correct: correctStr, prefixSymbol: pair.from,
+              hints: [
+                `${pf.name} (${pf.symbol}) = ${formatFactor(pf.exp)}; ${pt.name} (${pt.symbol}) = ${formatFactor(pt.exp)}.`,
+                `Subtract exponents: (${pf.exp}) − (${pt.exp}) = ${rawExp}, so multiply by ${formatPow10(rawExp)}.`
+              ],
+              answerLine: `${displayVal} ${pair.from}${pair.unit} = ${correctStr}`,
+              tip: `Exponent jump: ${pf.exp} − (${pt.exp}) = ${rawExp}. So ${displayVal} × 10${toSup(rawExp)} = ${formatSci(mantissaStr, normExp)} ${pair.to}${pair.unit}.`
+            };
+          }
+          if (roll < 0.65) {
+            const av = pick(AREA_VOL_SPECS);
+            const p = bySymbol(av.prefix);
+            const powerOffset = p.exp * av.dim;
+            const pattern = pick(['single', 'double', 'hundreds']);
+            const intVal = pattern === 'single' ? randInt(2, 9) : pattern === 'double' ? randInt(12, 85) : randInt(2, 8) * 100;
+            const displayVal = String(intVal);
+            const { mantissaStr, normExp } = normalizeExact(intVal, 0, powerOffset);
+            const unitPow = `${av.unit}${toSup(av.dim)}`;
+            const srcUnit = `${av.prefix}${unitPow}`;
+            const correctStr = `${formatSci(mantissaStr, normExp)} ${unitPow}`;
+            const forgotPowExp = normExp - powerOffset + p.exp;
+            const distractorExps = [forgotPowExp, -normExp, normExp + 1, normExp - 1, normExp + av.dim, normExp - av.dim].filter(e => e !== normExp);
+            return {
+              key: `conv:av:${srcUnit}:${displayVal}`,
+              submodeLabel: 'Convert to SI',
+              prompt: `Convert this ${av.label} into the SI unit (${unitPow}):`,
+              hero: `${displayVal} ${srcUnit}`,
+              subnote: 'Express in standard form.',
+              options: makeOptions(correctStr, distractorExps.map(e => `${formatSci(mantissaStr, e)} ${unitPow}`)),
+              correct: correctStr, prefixSymbol: av.prefix,
+              hints: [
+                `Don’t forget the power! 1 ${av.prefix}${av.unit} = ${formatPow10(p.exp)} ${av.unit}.`,
+                `Raise to the power ${av.dim}: 1 ${srcUnit} = ${formatPow10(powerOffset)} ${unitPow}.`
+              ],
+              answerLine: `${displayVal} ${srcUnit} = ${correctStr}`,
+              tip: `1 ${srcUnit} = (${formatPow10(p.exp)} ${av.unit})${toSup(av.dim)} = ${formatPow10(powerOffset)} ${unitPow}. So ${displayVal} × ${formatPow10(powerOffset)} = ${correctStr}.`
+            };
+          }
+        }
+
+        const availQuantities = diff === 'foundations' ? QUANTITIES.filter(q => q.siOffset === 0) : QUANTITIES;
+        const qItem = pick(availQuantities);
+        const p = weighted ? pickPrefixWeighted(qItem.prefixes) : bySymbol(pick(qItem.prefixes));
+
+        let intVal, decPlaces;
+        if (diff === 'foundations') {
+          intVal = randInt(2, 9);
+          decPlaces = 0;
+        } else {
+          const pattern = pick(['singleInt', 'doubleInt', 'oneDec', 'hundreds']);
+          if (pattern === 'singleInt') { intVal = randInt(2, 9); decPlaces = 0; }
+          else if (pattern === 'doubleInt') { intVal = randInt(12, 95); if (intVal % 10 === 0) intVal += randInt(1, 9); decPlaces = 0; }
+          else if (pattern === 'oneDec') { intVal = randInt(11, 98); if (intVal % 10 === 0) intVal += 5; decPlaces = 1; }
+          else { intVal = randInt(1, 9) * 100 + pick([0, 20, 50]); decPlaces = 0; }
+        }
+
+        const totalPowerOffset = p.exp + qItem.siOffset;
+        const { mantissaStr, normExp } = normalizeExact(intVal, decPlaces, totalPowerOffset);
+        const displayVal = formatPlainValue(intVal, decPlaces);
+        const sourceUnit = qItem.baseUnitSymbol ? `${p.symbol}${qItem.baseUnitSymbol}` : `${p.symbol}${qItem.unit}`;
+        const correctStr = `${formatSci(mantissaStr, normExp)} ${qItem.unit}`;
+
+        const distractorExps = [];
+        if (qItem.siOffset !== 0) distractorExps.push(normExp - qItem.siOffset);
+        if (normExp !== 0) distractorExps.push(-normExp);
+        distractorExps.push(normExp + 1, normExp - 1, normExp + 3, normExp - 3, normExp + 2, normExp - 2);
+        const distractorPool = distractorExps.filter(e => e !== normExp).map(e => `${formatSci(mantissaStr, e)} ${qItem.unit}`);
+
+        const rawStep = `${displayVal} × 10${toSup(totalPowerOffset)} ${qItem.unit}`;
+        let tipText;
+        if (qItem.siOffset !== 0) {
+          tipText = `Step 1: Replace ${p.symbol} → ${displayVal} ${sourceUnit} = ${displayVal} × 10${toSup(p.exp)} g. Step 2: Convert g to kg (SI base unit of mass, 1 g = 10⁻³ kg) → ${rawStep}. Step 3: Standard form → ${correctStr}.`;
+        } else if (rawStep === correctStr) {
+          tipText = `Swap ${p.symbol} for ${formatFactor(p.exp)}: ${displayVal} ${sourceUnit} = ${correctStr}.`;
+        } else {
+          tipText = `Step 1: Replace ${p.symbol} → ${displayVal} ${sourceUnit} = ${rawStep}. Step 2: Write in standard form → ${correctStr}.`;
+        }
+
+        const hints = qItem.siOffset !== 0
+          ? [`${p.name} (${p.symbol}) = ${formatFactor(p.exp)}, so first convert to grams.`, `Remember: the SI base unit of mass is kg (1 g = 10⁻³ kg)!`]
+          : [`"${p.symbol}" stands for ${p.name}.`, `Replace "${p.symbol}" with ${formatFactor(p.exp)}, then adjust into standard form.`];
+
+        return {
+          key: `conv:${sourceUnit}:${displayVal}`,
+          submodeLabel: 'Convert to SI',
+          prompt: `Convert this ${qItem.quantity} into the SI base unit (${qItem.unitName}, ${qItem.unit}):`,
+          hero: `${displayVal} ${sourceUnit}`,
+          subnote: 'Express your answer in standard form.',
+          options: makeOptions(correctStr, distractorPool),
+          correct: correctStr, prefixSymbol: p.symbol, hints,
+          answerLine: `${displayVal} ${sourceUnit} = ${correctStr}`,
+          tip: tipText
+        };
+      }
+
+      function generateQuestion(submode, diff, weighted) {
+        const effective = submode === 'mixed' ? pick(['prefix', 'symbol', 'factor', 'convert']) : submode;
+        if (effective === 'prefix') return generatePrefixNameQ(diff, weighted);
+        if (effective === 'symbol') return generateSymbolQ(diff, weighted);
+        if (effective === 'factor') return generateFactorQ(diff, weighted);
+        return generateConvertQ(diff, weighted);
+      }
+
+      // ----- Leaderboard Persistence -----
+      function loadLeaderboard() {
+        try {
+          const raw = localStorage.getItem(LB_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch { return []; }
+      }
+      function saveLeaderboard(list) {
+        try { localStorage.setItem(LB_KEY, JSON.stringify(list)); } catch { /* ignore */ }
+      }
+      function recordScoreToBoard(entry) {
+        const board = loadLeaderboard();
+        const prevTop = board.length > 0 ? board[0] : null;
+        board.push(entry);
+        board.sort((a, b) => (b.score - a.score) || (b.accuracy - a.accuracy) || (b.attempted - a.attempted));
+        const top5 = board.slice(0, 5);
+        saveLeaderboard(top5);
+        const isNewHigh = !prevTop
+          || entry.score > prevTop.score
+          || (entry.score === prevTop.score && entry.accuracy > prevTop.accuracy);
+        return { top5, isNewHigh };
+      }
+
+      // ----- DOM References -----
+      const modeBtnPractice = document.getElementById('modeBtnPractice');
+      const modeBtnChallenge = document.getElementById('modeBtnChallenge');
+      const practiceView = document.getElementById('practiceView');
+      const challengeView = document.getElementById('challengeView');
+
+      const submodeBtns = Array.from(document.querySelectorAll('.submode-btn'));
+      const diffBtns = Array.from(document.querySelectorAll('.diff-btn'));
+      const toggleRefBtn = document.getElementById('toggleRefBtn');
+      const refToggleLabel = document.getElementById('refToggleLabel');
+      const refLadderPanel = document.getElementById('refLadderPanel');
+      const refTableBody = document.getElementById('refTableBody');
+      const retryMissedBtn = document.getElementById('retryMissedBtn');
+      const missedCountEl = document.getElementById('missedCount');
+      const reviewBanner = document.getElementById('reviewBanner');
+      const reviewRemainingEl = document.getElementById('reviewRemaining');
+      const exitReviewBtn = document.getElementById('exitReviewBtn');
+      const masterySummary = document.getElementById('masterySummary');
+      const masteryRow = document.getElementById('masteryRow');
+
+      const statScore = document.getElementById('statScore');
+      const statAccuracy = document.getElementById('statAccuracy');
+      const statStreak = document.getElementById('statStreak');
+      const statBest = document.getElementById('statBest');
+      const resetStatsBtn = document.getElementById('resetStatsBtn');
+
+      const submodeBadge = document.getElementById('submodeBadge');
+      const weakSpotBadge = document.getElementById('weakSpotBadge');
+      const questionCounter = document.getElementById('questionCounter');
+      const questionPrompt = document.getElementById('questionPrompt');
+      const questionHero = document.getElementById('questionHero');
+      const questionHeroText = document.getElementById('questionHeroText');
+      const questionSubnote = document.getElementById('questionSubnote');
+      const hintBox = document.getElementById('hintBox');
+      const hintStepLabel = document.getElementById('hintStepLabel');
+      const hintText = document.getElementById('hintText');
+      const optionsGrid = document.getElementById('optionsGrid');
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackHeading = document.getElementById('feedbackHeading');
+      const hintUsedPill = document.getElementById('hintUsedPill');
+      const streakPill = document.getElementById('streakPill');
+      const feedbackAnswer = document.getElementById('feedbackAnswer');
+      const feedbackTip = document.getElementById('feedbackTip');
+      const feedbackAnchorText = document.getElementById('feedbackAnchorText');
+      const miniScale = document.getElementById('miniScale');
+      const hintBtn = document.getElementById('hintBtn');
+      const hintBtnText = document.getElementById('hintBtnText');
+      const skipBtn = document.getElementById('skipBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const submodeTip = document.getElementById('submodeTip');
+
+      const challengeSetup = document.getElementById('challengeSetup');
+      const challengeArena = document.getElementById('challengeArena');
+      const challengeSummary = document.getElementById('challengeSummary');
+      const playerNameInput = document.getElementById('playerNameInput');
+      const cdiffBtns = Array.from(document.querySelectorAll('.cdiff-btn'));
+      const startChallengeBtn = document.getElementById('startChallengeBtn');
+      const clearBoardBtn = document.getElementById('clearBoardBtn');
+      const leaderboardSetupContainer = document.getElementById('leaderboardSetupContainer');
+      const leaderboardSummaryContainer = document.getElementById('leaderboardSummaryContainer');
+
+      // Challenge Desktop + Mobile HUD refs
+      const cScore = document.getElementById('cScore');
+      const cmScore = document.getElementById('cmScore');
+      const cAccuracy = document.getElementById('cAccuracy');
+      const cmAcc = document.getElementById('cmAcc');
+      const cStreak = document.getElementById('cStreak');
+      const cmStreak = document.getElementById('cmStreak');
+      const cPace = document.getElementById('cPace');
+      const cTimerText = document.getElementById('cTimerText');
+      const cmTimerText = document.getElementById('cmTimerText');
+      const cTimerBar = document.getElementById('cTimerBar');
+      const cmTimerBar = document.getElementById('cmTimerBar');
+      const cTimerRing = document.getElementById('cTimerRing');
+      const quitChallengeBtn = document.getElementById('quitChallengeBtn');
+      const quitChallengeMobileBtn = document.getElementById('quitChallengeMobileBtn');
+      const cPlayerLabel = document.getElementById('cPlayerLabel');
+      const cDiffLabel = document.getElementById('cDiffLabel');
+      const cQuestionCard = document.getElementById('cQuestionCard');
+      const cSubmodeBadge = document.getElementById('cSubmodeBadge');
+      const cQNum = document.getElementById('cQNum');
+      const cPrompt = document.getElementById('cPrompt');
+      const cHero = document.getElementById('cHero');
+      const cHeroText = document.getElementById('cHeroText');
+      const cOptionsGrid = document.getElementById('cOptionsGrid');
+      const cHotBadge = document.getElementById('cHotBadge');
+      const cMainBoost = document.getElementById('cMainBoost');
+      const cBoostTitle = document.getElementById('cBoostTitle');
+      const cBoostSub = document.getElementById('cBoostSub');
+      const cmBoostPill = document.getElementById('cmBoostPill');
+      const cFeed = document.getElementById('cFeed');
+
+      const cNewRecordBadge = document.getElementById('cNewRecordBadge');
+      const cFinalName = document.getElementById('cFinalName');
+      const cFinalScore = document.getElementById('cFinalScore');
+      const cFinalVerdict = document.getElementById('cFinalVerdict');
+      const cFinalAttempted = document.getElementById('cFinalAttempted');
+      const cFinalAcc = document.getElementById('cFinalAcc');
+      const cFinalStreak = document.getElementById('cFinalStreak');
+      const cPlayAgainBtn = document.getElementById('cPlayAgainBtn');
+      const cSendMissedBtn = document.getElementById('cSendMissedBtn');
+      const cMissedCount = document.getElementById('cMissedCount');
+      const cChangeSetupBtn = document.getElementById('cChangeSetupBtn');
+      const cRecapCard = document.getElementById('cRecapCard');
+      const cRecapList = document.getElementById('cRecapList');
+
+      // ----- Render Functions -----
+      function renderRefTable() {
+        const rows = [];
+        PREFIXES.forEach(p => {
+          rows.push(`
+            <tr>
+              <td class="py-1.5 pr-3 font-medium text-[var(--c-fg)]">${p.name}</td>
+              <td class="py-1.5 px-2 text-center font-mono font-bold text-[var(--c-fg)]">${p.symbol}</td>
+              <td class="py-1.5 px-2 font-mono tabular-nums text-[var(--c-fg)] whitespace-nowrap">${formatFactor(p.exp)}</td>
+              <td class="py-1.5 pl-2 text-xs text-[var(--c-muted)]">${p.anchor}</td>
+            </tr>
+          `);
+          if (p.symbol === 'k') {
+            rows.push(`
+              <tr class="bg-[var(--c-bg)]">
+                <td class="py-1.5 pr-3 italic text-[var(--c-muted)]">base unit</td>
+                <td class="py-1.5 px-2 text-center text-[var(--c-muted)]">&mdash;</td>
+                <td class="py-1.5 px-2 font-mono tabular-nums text-[var(--c-muted)]">&times; 10&#8304;</td>
+                <td class="py-1.5 pl-2 text-xs text-[var(--c-muted)]">m, s, A, K, mol (mass uses kg)</td>
+              </tr>
+            `);
+          }
+        });
+        refTableBody.innerHTML = rows.join('');
+      }
+
+      function renderMasteryRow() {
+        let masteredCount = 0;
+        const tiles = PREFIXES.map(p => {
+          const m = state.mastery[p.symbol];
+          const isMastered = m.streak >= 3;
+          if (isMastered) masteredCount++;
+          let cls = 'border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-muted)]';
+          let statusLabel = 'not attempted';
+          if (isMastered) {
+            cls = 'bg-[var(--c-success)] border-[var(--c-success)] text-white font-extrabold shadow-sm';
+            statusLabel = `mastered (${m.correct} right)`;
+          } else if (m.needsWork) {
+            cls = 'tint-error text-[var(--c-fg)] font-bold';
+            statusLabel = `needs work (${m.streak}/3 streak)`;
+          } else if (m.seen > 0) {
+            cls = 'tint-warning text-[var(--c-fg)] font-bold';
+            statusLabel = `learning (${m.streak}/3 streak)`;
+          }
+          return `<div title="${p.name} (${p.symbol}): ${statusLabel}" class="rounded-lg border py-1.5 text-center text-xs sm:text-sm font-mono transition-colors ${cls}">${p.symbol}</div>`;
+        });
+        masteryRow.innerHTML = tiles.join('');
+        masterySummary.textContent = `${masteredCount} / 9`;
+      }
+
+      function renderLeaderboard(container, list) {
+        if (!list.length) {
+          container.innerHTML = `<p class="text-xs text-[var(--c-muted)] py-2 text-center">No high scores yet &mdash; be the first to set the class record!</p>`;
+          return;
+        }
+        const rankBadges = [
+          { txt: '1st', cls: 'rank-gold' },
+          { txt: '2nd', cls: 'rank-silver' },
+          { txt: '3rd', cls: 'rank-bronze' },
+          { txt: '4th', cls: 'border-[var(--c-border)] bg-[var(--c-bg)]' },
+          { txt: '5th', cls: 'border-[var(--c-border)] bg-[var(--c-bg)]' }
+        ];
+        container.innerHTML = `
+          <div class="space-y-1.5">
+            ${list.map((e, i) => `
+              <div class="flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs sm:text-sm ${i === 0 ? 'rank-gold' : 'border-[var(--c-card-line)] bg-[var(--c-bg)]'}">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="inline-flex items-center justify-center w-9 py-0.5 rounded-md border text-xs font-bold tabular-nums shrink-0 ${rankBadges[i].cls}">${rankBadges[i].txt}</span>
+                  <div class="min-w-0">
+                    <div class="font-bold text-[var(--c-fg)] truncate">${escapeHtml(e.name)}</div>
+                    <div class="text-xs text-[var(--c-muted)] capitalize">${escapeHtml(e.difficulty)} &middot; ${e.accuracy}% acc</div>
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-base sm:text-lg font-extrabold tabular-nums text-[var(--c-fg)] leading-none">${e.score}</div>
+                  <div class="text-xs text-[var(--c-muted)]">pts</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function updateModeUI() {
+        const isPractice = state.mode === 'practice';
+        if (isPractice && state.challenge.running) stopChallengeTimer();
+        practiceView.classList.toggle('hidden', !isPractice);
+        challengeView.classList.toggle('hidden', isPractice);
+        modeBtnPractice.className = `tap-pill flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          isPractice ? 'bg-[var(--c-primary)] text-[var(--c-primary-fg)] shadow-sm' : 'text-[var(--c-muted)] hover:text-[var(--c-fg)]'
+        }`;
+        modeBtnChallenge.className = `tap-pill flex items-center justify-center gap-1.5 px-3.5 py-2 sm:py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+          !isPractice ? 'bg-[var(--c-primary)] text-[var(--c-primary-fg)] shadow-sm' : 'text-[var(--c-muted)] hover:text-[var(--c-fg)]'
+        }`;
+      }
+
+      function updatePracticeControls() {
+        submodeBtns.forEach(btn => {
+          const active = btn.dataset.submode === state.submode;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = `submode-btn tap-pill shrink-0 px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer transition-all ${
+            active
+              ? 'tint-primary text-[var(--c-fg)] shadow-sm'
+              : 'border-[var(--c-border)] bg-[var(--c-card)] text-[var(--c-muted)] hover:border-[var(--c-primary)] hover:text-[var(--c-fg)]'
+          }`;
+        });
+        diffBtns.forEach(btn => {
+          const active = btn.dataset.diff === state.difficulty;
+          btn.className = `diff-btn tap-pill px-2.5 py-1.5 sm:py-1 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+            active ? 'bg-[var(--c-primary)] text-[var(--c-primary-fg)] shadow-sm' : 'text-[var(--c-muted)] hover:text-[var(--c-fg)]'
+          }`;
+        });
+        submodeTip.textContent = SUBMODE_META[state.submode].tip;
+        const mLen = state.missedQueue.length;
+        missedCountEl.textContent = String(mLen);
+        retryMissedBtn.classList.toggle('hidden', mLen === 0 || state.reviewingMissed);
+        reviewBanner.classList.toggle('hidden', !state.reviewingMissed);
+        reviewRemainingEl.textContent = String(mLen);
+      }
+
+      function updateStatsUI() {
+        const s = state.stats[state.submode];
+        statScore.textContent = `${s.correct}/${s.total}`;
+        statAccuracy.textContent = s.total > 0 ? `${Math.round((s.correct / s.total) * 100)}%` : '—';
+        statStreak.textContent = String(s.streak);
+        statBest.textContent = String(s.best);
+        questionCounter.textContent = state.reviewingMissed
+          ? `Review (${state.missedQueue.length} left)`
+          : `Q${s.total + (state.answered ? 0 : 1)}`;
+      }
+
+      function renderMiniScale(highlightSymbol) {
+        const items = [];
+        PREFIXES.forEach(p => {
+          const active = p.symbol === highlightSymbol;
+          items.push(`<span class="px-2 py-0.5 rounded-md border text-xs font-mono ${
+            active ? 'bg-[var(--c-primary)] text-[var(--c-primary-fg)] border-[var(--c-primary)] font-bold shadow-sm'
+                   : 'border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-muted)]'
+          }">${p.symbol}<span class="hidden sm:inline">(${p.exp})</span></span>`);
+          if (p.symbol === 'k') {
+            items.push(`<span class="px-1.5 py-0.5 rounded-md border border-dashed border-[var(--c-border)] text-xs text-[var(--c-muted)]">1</span>`);
+          }
+        });
+        miniScale.innerHTML = items.join('');
+      }
+
+      function queueMissed(q) {
+        if (!state.missedQueue.some(item => item.key === q.key)) {
+          if (state.missedQueue.length >= 30) state.missedQueue.shift();
+          state.missedQueue.push({ ...q, options: shuffle(q.options) });
+        }
+      }
+
+      // ----- Practice Question Flow -----
+      function loadNextQuestion() {
+        let q;
+        if (state.reviewingMissed) {
+          if (state.missedQueue.length === 0) state.reviewingMissed = false;
+          else q = { ...state.missedQueue[0], options: shuffle(state.missedQueue[0].options) };
+        }
+        if (!q) {
+          q = generateQuestion(state.submode, state.difficulty, true);
+          let tries = 0;
+          while (q.key === state.lastKey && tries < 8) {
+            q = generateQuestion(state.submode, state.difficulty, true);
+            tries++;
+          }
+        }
+
+        state.currentQuestion = q;
+        state.lastKey = q.key;
+        state.answered = false;
+        state.hintLevel = 0;
+
+        submodeBadge.textContent = q.submodeLabel || SUBMODE_META[state.submode].label;
+        const m = state.mastery[q.prefixSymbol];
+        weakSpotBadge.classList.toggle('hidden', !(m && m.needsWork && !state.reviewingMissed));
+
+        questionPrompt.textContent = q.prompt;
+        if (q.hero) { questionHero.classList.remove('hidden'); questionHeroText.textContent = q.hero; }
+        else { questionHero.classList.add('hidden'); }
+        if (q.subnote) { questionSubnote.classList.remove('hidden'); questionSubnote.textContent = q.subnote; }
+        else { questionSubnote.classList.add('hidden'); }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        optionsGrid.innerHTML = q.options.map((opt, idx) => `
+          <button type="button" data-index="${idx}"
+            class="option-btn flex items-center gap-3 w-full text-left px-4 py-3 rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-fg)] cursor-pointer">
+            <span class="option-key inline-flex items-center justify-center w-7 h-7 rounded-lg border border-[var(--c-border)] bg-[var(--c-card)] text-xs font-bold text-[var(--c-muted)] shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-bold tabular-nums">${escapeHtml(opt)}</span>
+          </button>
+        `).join('');
+        Array.from(optionsGrid.querySelectorAll('.option-btn')).forEach(btn => {
+          btn.addEventListener('click', () => handlePracticeAnswer(Number(btn.dataset.index)));
+        });
+
+        hintBox.classList.add('hidden');
+        hintBtn.disabled = false;
+        hintBtnText.textContent = 'Hint (1/2)';
+        feedbackBox.classList.add('hidden');
+        feedbackBox.classList.remove('tint-success', 'tint-error');
+        nextBtn.disabled = true;
+        skipBtn.disabled = false;
+
+        updatePracticeControls();
+        updateStatsUI();
+      }
+
+      function revealHint() {
+        if (state.answered || !state.currentQuestion) return;
+        const hints = state.currentQuestion.hints || [];
+        if (state.hintLevel >= hints.length) return;
+        state.hintLevel += 1;
+        hintStepLabel.textContent = `${state.hintLevel} of ${hints.length}`;
+        hintText.textContent = hints.slice(0, state.hintLevel).join(' ');
+        hintBox.classList.remove('hidden');
+        if (state.hintLevel >= hints.length) {
+          hintBtn.disabled = true;
+          hintBtnText.textContent = 'Hints shown';
+        } else {
+          hintBtnText.textContent = `Hint (${state.hintLevel + 1}/${hints.length})`;
+        }
+      }
+
+      function handlePracticeAnswer(selectedIdx) {
+        if (state.answered || !state.currentQuestion) return;
+        const q = state.currentQuestion;
+        const chosen = q.options[selectedIdx];
+        const isCorrect = chosen === q.correct;
+
+        state.answered = true;
+        recordMastery(q.prefixSymbol, isCorrect);
+
+        if (state.reviewingMissed) {
+          if (isCorrect) state.missedQueue = state.missedQueue.filter(item => item.key !== q.key);
+          else {
+            const first = state.missedQueue.shift();
+            if (first) state.missedQueue.push(first);
+          }
+        } else if (!isCorrect) {
+          queueMissed(q);
+        }
+
+        if (!state.reviewingMissed) {
+          const s = state.stats[state.submode];
+          s.total += 1;
+          if (isCorrect) {
+            s.correct += 1;
+            s.streak += 1;
+            if (s.streak > s.best) s.best = s.streak;
+            if (STREAK_MILESTONES[s.streak]) launchConfetti(28);
+          } else {
+            s.streak = 0;
+          }
+        }
+
+        Array.from(optionsGrid.querySelectorAll('.option-btn')).forEach((btn, idx) => {
+          btn.disabled = true;
+          btn.classList.remove('cursor-pointer');
+          btn.classList.add('cursor-default');
+          const val = q.options[idx];
+          const keyBadge = btn.querySelector('.option-key');
+          if (val === q.correct) {
+            btn.classList.remove('border-[var(--c-border)]', 'bg-[var(--c-bg)]');
+            btn.classList.add('tint-success');
+            if (isCorrect) btn.classList.add('flash-green');
+            keyBadge.classList.add('border-[var(--c-success)]', 'text-[var(--c-success)]');
+            keyBadge.textContent = '✓';
+          } else if (idx === selectedIdx && !isCorrect) {
+            btn.classList.remove('border-[var(--c-border)]', 'bg-[var(--c-bg)]');
+            btn.classList.add('tint-error', 'flash-red');
+            keyBadge.classList.add('border-[var(--c-error)]', 'text-[var(--c-error)]');
+            keyBadge.textContent = '✕';
+          } else {
+            btn.classList.add('opacity-50');
+          }
+        });
+
+        const s = state.stats[state.submode];
+        feedbackBox.classList.remove('hidden', 'tint-success', 'tint-error');
+        feedbackBox.classList.add(isCorrect ? 'tint-success' : 'tint-error');
+        feedbackBox.style.borderLeftColor = isCorrect ? 'var(--c-success)' : 'var(--c-error)';
+
+        if (isCorrect) {
+          feedbackHeading.textContent = state.reviewingMissed
+            ? '✓ Cleared from your missed list!'
+            : `✓ ${pick(PRAISE_MESSAGES)}`;
+          feedbackHeading.style.color = 'var(--c-success)';
+
+          if (state.hintLevel > 0) {
+            hintUsedPill.textContent = `Used ${state.hintLevel} hint${state.hintLevel > 1 ? 's' : ''}`;
+            hintUsedPill.classList.remove('hidden');
+          } else {
+            hintUsedPill.classList.add('hidden');
+          }
+
+          const milestone = !state.reviewingMissed && STREAK_MILESTONES[s.streak];
+          if (milestone) {
+            streakPill.textContent = milestone;
+            streakPill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full border tint-success text-[var(--c-fg)]';
+          } else if (!state.reviewingMissed && s.streak >= 2) {
+            streakPill.textContent = `Streak: ${s.streak}`;
+            streakPill.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full border border-[var(--c-border)] bg-[var(--c-card)] text-[var(--c-fg)]';
+          } else {
+            streakPill.classList.add('hidden');
+          }
+        } else {
+          feedbackHeading.textContent = 'Not quite — check the correct answer:';
+          feedbackHeading.style.color = 'var(--c-error)';
+          hintUsedPill.classList.add('hidden');
+          streakPill.classList.add('hidden');
+        }
+
+        feedbackAnswer.innerHTML = isCorrect
+          ? escapeHtml(q.answerLine)
+          : `<strong>Correct answer: ${escapeHtml(q.correct)}.</strong> ${escapeHtml(q.answerLine)}`;
+        feedbackTip.textContent = q.tip;
+        const pObj = bySymbol(q.prefixSymbol);
+        feedbackAnchorText.textContent = pObj ? pObj.anchor : '';
+        renderMiniScale(q.prefixSymbol);
+
+        hintBtn.disabled = true;
+        skipBtn.disabled = true;
+        nextBtn.disabled = false;
+        nextBtn.textContent = state.reviewingMissed && state.missedQueue.length === 0 ? 'Finish Review →' : 'Next Question →';
+
+        renderMasteryRow();
+        updatePracticeControls();
+        updateStatsUI();
+      }
+
+      // ----- Challenge Mode Logic (Exact 90s Countdown) -----
+      function updateChallengeDiffUI() {
+        cdiffBtns.forEach(btn => {
+          const active = btn.dataset.cdiff === state.challenge.difficulty;
+          btn.className = `cdiff-btn tap-pill py-2 sm:py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
+            active ? 'bg-[var(--c-primary)] text-[var(--c-primary-fg)] shadow-sm' : 'text-[var(--c-muted)] hover:text-[var(--c-fg)]'
+          }`;
+        });
+      }
+
+      function stopChallengeTimer() {
+        if (state.challenge.timerId) { clearInterval(state.challenge.timerId); state.challenge.timerId = null; }
+        if (state.challenge.lockTimeout) { clearTimeout(state.challenge.lockTimeout); state.challenge.lockTimeout = null; }
+        state.challenge.running = false;
+        state.challenge.locked = false;
+      }
+
+      function pushSideFeed(kind, title, detail) {
+        const c = state.challenge;
+        c.feed.unshift({ kind, title, detail });
+        if (c.feed.length > 4) c.feed.pop();
+        cFeed.innerHTML = c.feed.map(item => `
+          <div class="animate-toast rounded-xl border px-2.5 py-2 ${item.kind === 'ok' ? 'tint-success' : item.kind === 'bad' ? 'tint-error' : 'tint-warning'}">
+            <div class="text-xs font-bold text-[var(--c-fg)]">${escapeHtml(item.title)}</div>
+            <div class="text-xs text-[var(--c-muted)] leading-snug">${escapeHtml(item.detail)}</div>
+          </div>
+        `).join('');
+      }
+
+      function updateChallengeBoost(title, sub, kind = 'primary') {
+        const cls = kind === 'ok' ? 'tint-success' : kind === 'warn' ? 'tint-warning' : kind === 'bad' ? 'tint-error' : 'tint-primary';
+        cMainBoost.className = `rounded-xl border px-3 py-3 text-center space-y-1 ${cls}`;
+        cBoostTitle.textContent = title;
+        cBoostSub.textContent = sub;
+        cmBoostPill.className = `flex-1 rounded-xl border px-3 py-2 text-xs font-bold text-[var(--c-fg)] truncate ${cls}`;
+        cmBoostPill.textContent = sub ? `${title} — ${sub}` : title;
+      }
+
+      function updateChallengeStats() {
+        const c = state.challenge;
+        const accText = c.attempted > 0 ? `${Math.round((c.score / c.attempted) * 100)}%` : '—';
+        cScore.textContent = String(c.score);
+        cmScore.textContent = String(c.score);
+        cAccuracy.textContent = accText;
+        cmAcc.textContent = accText;
+        cStreak.textContent = String(c.streak);
+        cmStreak.textContent = String(c.streak);
+        const elapsedSec = Math.max(1, (Date.now() - c.startTime) / 1000);
+        cPace.textContent = `${Math.round((c.score / elapsedSec) * 60)}/min`;
+        cHotBadge.classList.toggle('hidden', c.streak < 5);
+      }
+
+      function loadChallengeQuestion() {
+        const c = state.challenge;
+        let q = generateQuestion('mixed', c.difficulty, false);
+        let tries = 0;
+        while (q.key === c.lastKey && tries < 8) {
+          q = generateQuestion('mixed', c.difficulty, false);
+          tries++;
+        }
+        c.currentQuestion = q;
+        c.lastKey = q.key;
+
+        cSubmodeBadge.textContent = q.submodeLabel;
+        cQNum.textContent = `Q${c.attempted + 1}`;
+        cPrompt.textContent = q.prompt;
+        if (q.hero) { cHero.classList.remove('hidden'); cHeroText.textContent = q.hero; }
+        else { cHero.classList.add('hidden'); }
+
+        const letters = ['A', 'B', 'C', 'D'];
+        cOptionsGrid.innerHTML = q.options.map((opt, idx) => `
+          <button type="button" data-cindex="${idx}"
+            class="option-btn flex items-center gap-3 w-full text-left px-4 py-3 rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-fg)] cursor-pointer">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg border border-[var(--c-border)] bg-[var(--c-card)] text-xs font-bold text-[var(--c-muted)] shrink-0">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base font-bold tabular-nums">${escapeHtml(opt)}</span>
+          </button>
+        `).join('');
+        Array.from(cOptionsGrid.querySelectorAll('.option-btn')).forEach(btn => {
+          btn.addEventListener('click', () => handleChallengeAnswer(Number(btn.dataset.cindex)));
+        });
+      }
+
+      function handleChallengeAnswer(idx) {
+        const c = state.challenge;
+        if (!c.running || c.locked || !c.currentQuestion) return;
+        const q = c.currentQuestion;
+        const isCorrect = q.options[idx] === q.correct;
+
+        c.attempted += 1;
+        c.locked = true;
+
+        const buttons = Array.from(cOptionsGrid.querySelectorAll('.option-btn'));
+        buttons.forEach(b => { b.disabled = true; });
+        const pickedBtn = buttons[idx];
+
+        if (isCorrect) {
+          c.score += 1;
+          c.streak += 1;
+          if (c.streak > c.bestStreak) c.bestStreak = c.streak;
+          pickedBtn.classList.remove('border-[var(--c-border)]', 'bg-[var(--c-bg)]');
+          pickedBtn.classList.add('tint-success');
+          cQuestionCard.classList.remove('flash-green', 'flash-red');
+          void cQuestionCard.offsetWidth;
+          cQuestionCard.classList.add('flash-green');
+
+          const milestone = STREAK_MILESTONES[c.streak];
+          if (milestone) {
+            updateChallengeBoost(milestone, 'Incredible pace!', 'ok');
+            pushSideFeed('ok', `★ ${milestone}`, q.answerLine);
+          } else {
+            const b = pick(SPEED_BOOSTS);
+            updateChallengeBoost(b.t, b.s, 'ok');
+            pushSideFeed('ok', `✓ +1 (${bySymbol(q.prefixSymbol)?.symbol || ''})`, q.correct);
+          }
+          updateChallengeStats();
+          c.lockTimeout = setTimeout(() => {
+            if (!c.running) return;
+            c.locked = false;
+            loadChallengeQuestion();
+          }, 165);
+        } else {
+          c.streak = 0;
+          c.missed.push(q);
+          pickedBtn.classList.remove('border-[var(--c-border)]', 'bg-[var(--c-bg)]');
+          pickedBtn.classList.add('tint-error');
+          const correctIdx = q.options.indexOf(q.correct);
+          if (correctIdx >= 0) {
+            buttons[correctIdx].classList.remove('border-[var(--c-border)]', 'bg-[var(--c-bg)]');
+            buttons[correctIdx].classList.add('tint-success');
+          }
+          cQuestionCard.classList.remove('flash-green', 'flash-red');
+          void cQuestionCard.offsetWidth;
+          cQuestionCard.classList.add('flash-red');
+
+          updateChallengeBoost('Keep going!', `Ans: ${q.correct}`, 'bad');
+          pushSideFeed('bad', '✕ Missed', `Correct: ${q.correct}`);
+          updateChallengeStats();
+          c.lockTimeout = setTimeout(() => {
+            if (!c.running) return;
+            c.locked = false;
+            loadChallengeQuestion();
+          }, 440);
+        }
+      }
+
+      function tickChallenge() {
+        const c = state.challenge;
+        if (!c.running) return;
+        const remainingMs = Math.max(0, c.endTime - Date.now());
+        const remainingSec = remainingMs / 1000;
+        const frac = remainingMs / CHALLENGE_DURATION_MS;
+        const pct = frac * 100;
+
+        const secText = remainingSec.toFixed(1);
+        cTimerText.textContent = secText;
+        cmTimerText.textContent = secText;
+        cTimerBar.style.width = `${pct}%`;
+        cmTimerBar.style.width = `${pct}%`;
+        cTimerRing.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - frac));
+
+        let colorVar = '#4F98A6';
+        if (remainingSec <= 10) {
+          colorVar = 'var(--c-error)';
+          cTimerText.classList.add('timer-urgent');
+          cmTimerText.classList.add('timer-urgent');
+        } else if (remainingSec <= 30) {
+          colorVar = 'var(--c-warning)';
+          cTimerText.classList.remove('timer-urgent');
+          cmTimerText.classList.remove('timer-urgent');
+        } else {
+          cTimerText.classList.remove('timer-urgent');
+          cmTimerText.classList.remove('timer-urgent');
+        }
+        const barBg = remainingSec <= 10 ? '#D44747' : remainingSec <= 30 ? '#D9822B' : 'linear-gradient(90deg, #8FD2C8 0%, #77B1BC 55%, #2B4753 100%)';
+        cTimerBar.style.background = barBg;
+        cmTimerBar.style.background = barBg;
+        cTimerRing.style.stroke = colorVar;
+        cTimerText.style.color = remainingSec <= 30 ? colorVar : 'var(--c-fg)';
+        cmTimerText.style.color = remainingSec <= 30 ? colorVar : 'var(--c-fg)';
+
+        if (remainingSec <= 45 && !c.announced45) {
+          c.announced45 = true;
+          updateChallengeBoost('Halfway there!', '45s left — keep the pace up!', 'primary');
+          pushSideFeed('ok', 'Halfway (45s left)', 'Strong rhythm so far!');
+        }
+        if (remainingSec <= 30 && !c.announced30) {
+          c.announced30 = true;
+          updateChallengeBoost('30 seconds left!', 'Stay calm & keep tapping!', 'warn');
+          pushSideFeed('warn', '30s remaining', 'Push for a strong finish!');
+        }
+        if (remainingSec <= 10 && !c.announced10) {
+          c.announced10 = true;
+          updateChallengeBoost('Final 10 seconds!', 'Sprint to the finish!', 'warn');
+          pushSideFeed('warn', 'FINAL 10s!', 'Every question counts!');
+        }
+        if (remainingSec <= 5 && !c.announced5) {
+          c.announced5 = true;
+          pushSideFeed('warn', '5 seconds!', 'Finish strong!');
+        }
+
+        if (remainingMs <= 0) finishChallenge();
+      }
+
+      function returnToChallengeSetup() {
+        stopChallengeTimer();
+        challengeArena.classList.add('hidden');
+        challengeSummary.classList.add('hidden');
+        challengeSetup.classList.remove('hidden');
+        renderLeaderboard(leaderboardSetupContainer, loadLeaderboard());
+      }
+
+      function startChallenge() {
+        stopChallengeTimer();
+        const c = state.challenge;
+        c.playerName = playerNameInput.value.trim() || 'Player';
+        c.score = 0; c.attempted = 0; c.streak = 0; c.bestStreak = 0;
+        c.missed = []; c.feed = []; c.lastKey = '';
+        c.announced45 = false; c.announced30 = false; c.announced10 = false; c.announced5 = false;
+        c.running = true; c.locked = false;
+        c.startTime = Date.now();
+        c.endTime = c.startTime + CHALLENGE_DURATION_MS;
+
+        cPlayerLabel.textContent = c.playerName;
+        cDiffLabel.textContent = c.difficulty;
+        cFeed.innerHTML = '';
+        cTimerRing.style.strokeDashoffset = '0';
+        cTimerRing.style.stroke = '#4F98A6';
+        cTimerBar.style.background = 'linear-gradient(90deg, #8FD2C8 0%, #77B1BC 55%, #2B4753 100%)';
+        cmTimerBar.style.background = 'linear-gradient(90deg, #8FD2C8 0%, #77B1BC 55%, #2B4753 100%)';
+        cTimerBar.style.width = '100%';
+        cmTimerBar.style.width = '100%';
+        cTimerText.classList.remove('timer-urgent');
+        cmTimerText.classList.remove('timer-urgent');
+        cTimerText.style.color = 'var(--c-fg)';
+        cmTimerText.style.color = 'var(--c-fg)';
+
+        updateChallengeBoost('Go! Go! Go!', 'Fast & accurate!', 'primary');
+        updateChallengeStats();
+
+        challengeSetup.classList.add('hidden');
+        challengeSummary.classList.add('hidden');
+        challengeArena.classList.remove('hidden');
+
+        loadChallengeQuestion();
+        tickChallenge();
+        c.timerId = setInterval(tickChallenge, 80);
+      }
+
+      function finishChallenge() {
+        const c = state.challenge;
+        stopChallengeTimer();
+
+        const acc = c.attempted > 0 ? Math.round((c.score / c.attempted) * 100) : 0;
+        const { top5, isNewHigh } = recordScoreToBoard({
+          name: c.playerName,
+          difficulty: c.difficulty,
+          score: c.score,
+          attempted: c.attempted,
+          accuracy: acc
+        });
+
+        challengeArena.classList.add('hidden');
+        challengeSummary.classList.remove('hidden');
+
+        const celebrated = isNewHigh && c.score > 0;
+        cNewRecordBadge.classList.toggle('hidden', !celebrated);
+        if (celebrated) launchConfetti(60);
+
+        cFinalName.textContent = `${c.playerName} · ${c.difficulty.charAt(0).toUpperCase() + c.difficulty.slice(1)}`;
+        cFinalScore.textContent = String(c.score);
+        cFinalAttempted.textContent = String(c.attempted);
+        cFinalAcc.textContent = `${acc}%`;
+        cFinalStreak.textContent = String(c.bestStreak);
+
+        cFinalVerdict.textContent = c.score >= 35
+          ? 'Phenomenal speed and mastery — serious prize contender!'
+          : c.score >= 22
+            ? 'Super solid sprint! One more try to push even higher?'
+            : 'Great warm-up! Drill weak spots in Practice Mode and go again.';
+
+        const mLen = c.missed.length;
+        cSendMissedBtn.classList.toggle('hidden', mLen === 0);
+        cMissedCount.textContent = String(mLen);
+
+        if (mLen > 0) {
+          cRecapCard.classList.remove('hidden');
+          cRecapList.innerHTML = c.missed.slice(0, 12).map(q => `
+            <div class="py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 text-xs">
+              <div class="text-[var(--c-fg)] font-medium">${escapeHtml(q.hero ? `${q.hero} — ${q.prompt}` : q.prompt)}</div>
+              <div class="font-bold shrink-0" style="color: var(--c-success);">✓ ${escapeHtml(q.correct)}</div>
+            </div>
+          `).join('');
+        } else {
+          cRecapCard.classList.add('hidden');
+        }
+
+        renderLeaderboard(leaderboardSummaryContainer, top5);
+        renderLeaderboard(leaderboardSetupContainer, top5);
+      }
+
+      // ----- Event Wiring -----
+      modeBtnPractice.addEventListener('click', () => { state.mode = 'practice'; updateModeUI(); });
+      modeBtnChallenge.addEventListener('click', () => {
+        state.mode = 'challenge';
+        renderLeaderboard(leaderboardSetupContainer, loadLeaderboard());
+        updateModeUI();
+      });
+
+      submodeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.submode;
+          if (next === state.submode && !state.reviewingMissed) return;
+          state.reviewingMissed = false;
+          state.submode = next;
+          loadNextQuestion();
+        });
+      });
+
+      diffBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const next = btn.dataset.diff;
+          if (next === state.difficulty) return;
+          state.difficulty = next;
+          state.reviewingMissed = false;
+          loadNextQuestion();
+        });
+      });
+
+      toggleRefBtn.addEventListener('click', () => {
+        const isHidden = refLadderPanel.classList.toggle('hidden');
+        toggleRefBtn.setAttribute('aria-expanded', String(!isHidden));
+        refToggleLabel.textContent = isHidden ? 'Ladder' : 'Hide Ladder';
+      });
+
+      retryMissedBtn.addEventListener('click', () => {
+        if (!state.missedQueue.length) return;
+        state.reviewingMissed = true;
+        loadNextQuestion();
+      });
+      exitReviewBtn.addEventListener('click', () => {
+        state.reviewingMissed = false;
+        loadNextQuestion();
+      });
+
+      resetStatsBtn.addEventListener('click', () => {
+        state.stats[state.submode] = { correct: 0, total: 0, streak: 0, best: 0 };
+        updateStatsUI();
+      });
+
+      hintBtn.addEventListener('click', revealHint);
+      skipBtn.addEventListener('click', () => loadNextQuestion());
+      nextBtn.addEventListener('click', () => loadNextQuestion());
+
+      cdiffBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.challenge.difficulty = btn.dataset.cdiff;
+          updateChallengeDiffUI();
+        });
+      });
+
+      startChallengeBtn.addEventListener('click', startChallenge);
+      cPlayAgainBtn.addEventListener('click', startChallenge);
+      quitChallengeBtn.addEventListener('click', returnToChallengeSetup);
+      quitChallengeMobileBtn.addEventListener('click', returnToChallengeSetup);
+      cChangeSetupBtn.addEventListener('click', returnToChallengeSetup);
+      cSendMissedBtn.addEventListener('click', () => {
+        state.challenge.missed.forEach(queueMissed);
+        state.mode = 'practice';
+        state.reviewingMissed = state.missedQueue.length > 0;
+        updateModeUI();
+        loadNextQuestion();
+      });
+      clearBoardBtn.addEventListener('click', () => {
+        saveLeaderboard([]);
+        renderLeaderboard(leaderboardSetupContainer, []);
+        renderLeaderboard(leaderboardSummaryContainer, []);
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+        const key = e.key.toLowerCase();
+        const idxMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+
+        if (state.mode === 'practice') {
+          if (!state.answered && Object.prototype.hasOwnProperty.call(idxMap, key)) {
+            e.preventDefault();
+            handlePracticeAnswer(idxMap[key]);
+          } else if (!state.answered && key === 'h') {
+            e.preventDefault();
+            revealHint();
+          } else if (state.answered && (e.key === 'Enter' || e.key === ' ')) {
+            if (document.activeElement && document.activeElement.tagName === 'BUTTON' && document.activeElement !== nextBtn) return;
+            e.preventDefault();
+            loadNextQuestion();
+          }
+        } else if (state.mode === 'challenge' && state.challenge.running) {
+          if (Object.prototype.hasOwnProperty.call(idxMap, key)) {
+            e.preventDefault();
+            handleChallengeAnswer(idxMap[key]);
+          }
+        }
+      });
+
+      // ----- Init -----
+      renderRefTable();
+      renderMasteryRow();
+      updateChallengeDiffUI();
+      renderLeaderboard(leaderboardSetupContainer, loadLeaderboard());
+      updateModeUI();
+      loadNextQuestion();
+    })();
+  </script>
+</body>
+</html>
