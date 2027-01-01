@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longitudinal Wave Simulation | Evan's Space Physics</title>
+<meta name="description" content="Interactive longitudinal wave simulation for Cambridge-Singapore O Level Physics (6091). Track one particle and see compressions, rarefactions, pressure, displacement-distance and displacement-time graphs.">
+<meta name="theme-color" content="#ffffff">
+<style>
+  :root {
+    color-scheme: light dark;
+    --color-text-primary: #1f1f1e;
+    --color-text-secondary: #5c5b57;
+    --color-text-tertiary: #8b8a84;
+    --color-border-secondary: rgba(0,0,0,.30);
+    --color-border-tertiary: rgba(0,0,0,.15);
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f4f3ef;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-text-primary: #ecebe6;
+      --color-text-secondary: #b3b2ab;
+      --color-text-tertiary: #85847d;
+      --color-border-secondary: rgba(255,255,255,.30);
+      --color-border-tertiary: rgba(255,255,255,.15);
+      --color-background-primary: #1c1c1b;
+      --color-background-secondary: #292927;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--color-background-primary); }
+  body { font-family: var(--font-sans); color: var(--color-text-primary); -webkit-text-size-adjust: 100%; }
+  .page { max-width: 820px; margin: 0 auto; padding: 24px 18px 40px; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 4px; }
+  .lead { font-size: 14px; color: var(--color-text-secondary); margin: 0 0 18px; }
+
+  .w { font-family: var(--font-sans); color: var(--color-text-primary); padding: 8px 0; }
+  .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .ctl { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--color-text-secondary); }
+  .ctl b { color: var(--color-text-primary); font-weight: 500; min-width: 54px; }
+  .ctl input[type=range] { width: 100px; }
+  button { font-family: inherit; font-size: 13px; padding: 5px 14px; border-radius: 8px; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-primary); cursor: pointer; }
+  button:hover { background: var(--color-background-secondary); }
+  button:focus-visible, input:focus-visible { outline: 2px solid #378ADD; outline-offset: 2px; }
+  .cv { width: 100%; display: block; border: 0.5px solid var(--color-border-tertiary); border-radius: 8px; }
+  .ttl { font-size: 14px; font-weight: 500; margin: 12px 0 2px; }
+  .sub { font-size: 12px; color: var(--color-text-secondary); margin: 0 0 4px; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .grid2 { grid-template-columns: 1fr; } }
+  .info { background: var(--color-background-secondary); border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.6; margin-top: 12px; color: var(--color-text-secondary); }
+  .info b { color: var(--color-text-primary); font-weight: 500; }
+  .key { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--color-text-secondary); margin-top: 6px; }
+  .key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; }
+  .foot { margin-top: 26px; padding-top: 16px; border-top: 0.5px solid var(--color-border-tertiary); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .foot img { height: 66px; width: auto; opacity: .5; transition: opacity .25s ease; user-select: none; -webkit-user-drag: none; }
+  .foot:hover img { opacity: .85; }
+  .foot span { font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--color-text-tertiary); }
+  @media (prefers-color-scheme: dark) { .foot img { filter: invert(1); } }
+</style>
+</head>
+<body>
+<main class="page">
+<h1>Longitudinal wave simulation</h1>
+<p class="lead">Follow one particle and see how compressions, rarefactions, pressure and the two graphs fit together.</p>
+
+<div class="w">
+  <div class="row">
+    <button id="bPlay">Pause</button>
+    <button id="bReset">Reset</button>
+    <label class="ctl"><input type="checkbox" id="cLab" checked> show λ, T labels</label>
+  </div>
+  <div class="row">
+    <label class="ctl">Frequency <input type="range" id="sF" min="0.2" max="1.2" step="0.1" value="0.5"><b id="oF"></b></label>
+    <label class="ctl">Amplitude <input type="range" id="sA" min="5" max="25" step="5" value="15"><b id="oA"></b></label>
+    <label class="ctl">Tracked particle <input type="range" id="sP" min="0" max="10" step="1" value="3"><b id="oP"></b></label>
+  </div>
+
+  <div class="ttl">The medium (e.g. air or a spring). Wave travels to the right →</div>
+  <p class="sub">Each dot is a particle. It only vibrates left and right. The red dot is tracked; the dashed line marks its rest position.</p>
+  <canvas id="c1" class="cv" style="height:200px"></canvas>
+
+  <div class="ttl">Pressure–distance graph (directly below the particles)</div>
+  <p class="sub">Where particles are squeezed closer together, the pressure is higher. Same horizontal scale as the medium above. P₀ = normal pressure = 100 units.</p>
+  <canvas id="c4" class="cv" style="height:170px"></canvas>
+  <div class="key">
+    <span><i style="background:rgba(239,159,39,.45)"></i>Compression (C): particles close together = HIGH pressure</span>
+    <span><i style="background:rgba(55,138,221,.25)"></i>Rarefaction (R): particles far apart = LOW pressure</span>
+  </div>
+
+  <div class="grid2">
+    <div>
+      <div class="ttl">Displacement–distance graph</div>
+      <p class="sub">Snapshot: every particle's displacement now. Right of rest position = +</p>
+      <canvas id="c2" class="cv" style="height:220px"></canvas>
+    </div>
+    <div>
+      <div class="ttl">Displacement–time graph</div>
+      <p class="sub">ONLY the red particle, as time passes</p>
+      <canvas id="c3" class="cv" style="height:220px"></canvas>
+    </div>
+  </div>
+
+  <div class="info" id="info"></div>
+
+  <div class="foot">
+    <img alt="Evan's Space Physics logo" src="data:image/png;base64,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">
+    <span>Evan's Space · Physics</span>
+  </div>
+</div>
+</main>
+
+<script>
+const LAMBDA = 2.0, LEN = 4.0, NP = 41, MAXA = 30, ROWS = 5, P0 = 100;
+let f = 0.5, A = 15, sel = 3, t = 0, run = true, last = null, labels = true;
+const RED = '#E24B4A', BLUE = '#378ADD', GREEN = '#0F6E56', GREY = '#888780', AMB = '#EF9F27';
+const $ = id => document.getElementById(id);
+const cvs = [$('c1'), $('c2'), $('c3'), $('c4')];
+
+const x0 = i => i * LEN / (NP - 1);
+const trkIdx = () => sel * 4;
+function disp(x, time) { return A * Math.sin(2 * Math.PI * (x / LAMBDA - f * time)); }
+function peak() { return 2 * Math.PI * A / LAMBDA; }
+function pres(x, time) { return P0 - peak() * Math.cos(2 * Math.PI * (x / LAMBDA - f * time)); }
+
+function setup(c, h) {
+  const w = c.clientWidth || 300, d = window.devicePixelRatio || 1;
+  if (c._w !== w || c._d !== d) { c.width = w * d; c.height = h * d; c._w = w; c._d = d; }
+  const g = c.getContext('2d');
+  g.setTransform(d, 0, 0, d, 0, 0);
+  g.clearRect(0, 0, w, h);
+  return { g, w, h };
+}
+function pal() {
+  const dk = matchMedia('(prefers-color-scheme: dark)').matches;
+  return { ax: dk ? 'rgba(255,255,255,.45)' : 'rgba(0,0,0,.45)', gr: dk ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.07)', tx: dk ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.65)' };
+}
+function dot(g, x, y, r, col, txt) {
+  g.fillStyle = col; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  if (txt) { g.fillStyle = '#fff'; g.font = '600 10px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, x, y + .5); }
+}
+function arrow(g, x1, x2, y, label, col) {
+  g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 1.2;
+  g.beginPath(); g.moveTo(x1, y); g.lineTo(x2, y); g.stroke();
+  [[x1, 1], [x2, -1]].forEach(([x, s]) => { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6 * s, y - 3); g.lineTo(x + 6 * s, y + 3); g.closePath(); g.fill(); });
+  g.font = '600 12px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
+  g.fillText(label, (x1 + x2) / 2, y - 3);
+}
+function frame(g, w, h, L, R, T, B, p) {
+  const mid = (T + h - B) / 2, sc = ((h - T - B) / 2) / (MAXA * 1.05);
+  g.strokeStyle = p.gr; g.lineWidth = 1;
+  [-A, A].forEach(v => { g.beginPath(); g.moveTo(L, mid - v * sc); g.lineTo(w - R, mid - v * sc); g.stroke(); });
+  g.strokeStyle = p.ax; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(L, T); g.lineTo(L, h - B); g.stroke();
+  g.beginPath(); g.moveTo(L, mid); g.lineTo(w - R, mid); g.stroke();
+  g.fillStyle = p.tx; g.font = '11px sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
+  g.fillText('+' + A, L - 4, mid - A * sc); g.fillText('0', L - 4, mid); g.fillText('−' + A, L - 4, mid + A * sc);
+  g.save(); g.translate(11, mid); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('displacement / cm', 0, 0); g.restore();
+  return { mid, sc };
+}
+function centres(offset) {
+  const out = [];
+  for (let n = -4; n <= 4; n++) {
+    const c = LAMBDA * (offset + f * t + n);
+    if (c >= -1e-9 && c <= LEN + 1e-9) out.push(c);
+  }
+  return out;
+}
+const comps = () => centres(0.5), rares = () => centres(0);
+
+function shade(g, gx, y0, hh) {
+  comps().forEach(c => {
+    const a = Math.max(0, c - LAMBDA / 4), b = Math.min(LEN, c + LAMBDA / 4);
+    g.fillStyle = 'rgba(239,159,39,.20)'; g.fillRect(gx(a), y0, gx(b) - gx(a), hh);
+  });
+  rares().forEach(c => {
+    const a = Math.max(0, c - LAMBDA / 4), b = Math.min(LEN, c + LAMBDA / 4);
+    g.fillStyle = 'rgba(55,138,221,.10)'; g.fillRect(gx(a), y0, gx(b) - gx(a), hh);
+  });
+}
+
+function drawMedium() {
+  const { g, w, h } = setup(cvs[0], 200), p = pal();
+  const L = 40, R = 40, gw = w - L - R;
+  const gx = m => L + m / LEN * gw;
+  const top = 44, rowGap = 22, baseY = top + (ROWS - 1) * rowGap + 24;
+  shade(g, gx, top - 14, (ROWS - 1) * rowGap + 28);
+
+  g.font = '600 12px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
+  comps().forEach(c => { g.fillStyle = '#BA7517'; g.fillText('C', gx(c), top - 18); });
+  rares().forEach(c => { g.fillStyle = BLUE; g.fillText('R', gx(c), top - 18); });
+
+  const ti = trkIdx();
+  for (let r = 0; r < ROWS; r++) {
+    const y = top + r * rowGap;
+    for (let i = 0; i < NP; i++) {
+      if (i === ti && r === 2) continue;
+      dot(g, gx(x0(i) + disp(x0(i), t) / 100), y, 3, GREY);
+    }
+  }
+  const tx = gx(x0(ti) + disp(x0(ti), t) / 100), ex = gx(x0(ti));
+  const ty = top + 2 * rowGap;
+  g.strokeStyle = RED; g.lineWidth = 1.2; g.setLineDash([4, 3]);
+  g.beginPath(); g.moveTo(ex, top - 12); g.lineTo(ex, baseY - 6); g.stroke(); g.setLineDash([]);
+  g.lineWidth = 2.2;
+  g.beginPath(); g.moveTo(ex, ty); g.lineTo(tx, ty); g.stroke();
+  dot(g, tx, ty, 9, RED, 'P' + (sel + 1));
+
+  for (let j = 0; j <= 10; j++) {
+    const xx = gx(x0(j * 4));
+    g.strokeStyle = p.ax; g.lineWidth = 1;
+    g.beginPath(); g.moveTo(xx, baseY - 6); g.lineTo(xx, baseY - 1); g.stroke();
+    g.fillStyle = j === sel ? RED : p.tx; g.textAlign = 'center'; g.textBaseline = 'top';
+    g.font = (j === sel ? '600 ' : '') + '10px sans-serif';
+    g.fillText('P' + (j + 1), xx, baseY);
+  }
+  g.strokeStyle = p.ax; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(L, baseY - 6); g.lineTo(w - R, baseY - 6); g.stroke();
+
+  if (labels) {
+    const cs = comps();
+    for (let k = 0; k < cs.length; k++) {
+      if (cs[k] + LAMBDA <= LEN + 1e-9) { arrow(g, gx(cs[k]), gx(cs[k] + LAMBDA), h - 8, 'λ = 2 m (C to C)', GREEN); break; }
+    }
+  }
+  g.fillStyle = p.tx; g.font = '11px sans-serif'; g.textAlign = 'right'; g.textBaseline = 'top';
+  g.fillText('wave →', w - 6, 4);
+  g.textAlign = 'left'; g.fillText('particles vibrate ↔', 6, 4);
+}
+
+function drawPressure() {
+  const { g, w, h } = setup(cvs[3], 170), p = pal();
+  const L = 40, R = 40, T = 24, B = 34, gw = w - L - R;
+  const gx = m => L + m / LEN * gw;
+  const mid = (T + h - B) / 2, sc = ((h - T - B) / 2) / 85, pk = peak();
+
+  shade(g, gx, T - 6, h - B - T + 12);
+
+  g.strokeStyle = p.gr; g.lineWidth = 1; g.setLineDash([3, 3]);
+  [pk, -pk].forEach(v => { g.beginPath(); g.moveTo(L, mid - v * sc); g.lineTo(w - R, mid - v * sc); g.stroke(); });
+  g.setLineDash([]);
+  g.strokeStyle = p.ax; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(L, T - 6); g.lineTo(L, h - B + 6); g.stroke();
+  g.beginPath(); g.moveTo(L, mid); g.lineTo(w - R, mid); g.stroke();
+
+  g.fillStyle = p.tx; g.font = '11px sans-serif'; g.textAlign = 'right'; g.textBaseline = 'middle';
+  g.fillText((P0 + pk).toFixed(0), L - 4, mid - pk * sc);
+  g.fillText('P₀', L - 4, mid);
+  g.fillText((P0 - pk).toFixed(0), L - 4, mid + pk * sc);
+  g.save(); g.translate(11, mid); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('pressure', 0, 0); g.restore();
+
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  for (let m = 0; m <= LEN; m++) g.fillText(m, gx(m), h - B + 6);
+
+  g.strokeStyle = BLUE; g.lineWidth = 2.4; g.beginPath();
+  for (let i = 0; i <= gw; i++) { const x = i / gw * LEN, y = mid - (pres(x, t) - P0) * sc; i ? g.lineTo(L + i, y) : g.moveTo(L + i, y); }
+  g.stroke();
+
+  g.font = '600 11px sans-serif';
+  comps().forEach(c => { const y = mid - pk * sc; dot(g, gx(c), y, 3.5, AMB); g.fillStyle = '#BA7517'; g.textBaseline = 'bottom'; g.textAlign = 'center'; g.fillText('HIGH', gx(c), y - 5); });
+  rares().forEach(c => { const y = mid + pk * sc; dot(g, gx(c), y, 3.5, BLUE); g.fillStyle = BLUE; g.textBaseline = 'top'; g.textAlign = 'center'; g.fillText('LOW', gx(c), y + 5); });
+
+  const ti = trkIdx(), x = gx(x0(ti)), y = mid - (pres(x0(ti), t) - P0) * sc;
+  g.strokeStyle = RED; g.lineWidth = 1.2; g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(x, T - 6); g.lineTo(x, h - B + 6); g.moveTo(x, y); g.lineTo(L, y); g.stroke(); g.setLineDash([]);
+  dot(g, x, y, 8, RED, 'P' + (sel + 1));
+
+  g.fillStyle = p.tx; g.font = '11px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'bottom';
+  g.fillText('position along the medium / m', L + gw / 2, h - 3);
+}
+
+function drawDX() {
+  const { g, w, h } = setup(cvs[1], 220), p = pal();
+  const L = 42, R = 12, T = 22, B = 34, gw = w - L - R;
+  const { mid, sc } = frame(g, w, h, L, R, T, B, p);
+  const gx = m => L + m / LEN * gw;
+  g.strokeStyle = BLUE; g.lineWidth = 2.2; g.beginPath();
+  for (let i = 0; i <= gw; i++) { const x = i / gw * LEN, y = mid - disp(x, t) * sc; i ? g.lineTo(L + i, y) : g.moveTo(L + i, y); }
+  g.stroke();
+  g.fillStyle = p.tx; g.font = '11px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+  for (let m = 0; m <= LEN; m++) g.fillText(m, gx(m), h - B + 4);
+  g.fillText('equilibrium position of particle / m', L + gw / 2, h - 14);
+  g.font = '600 11px sans-serif';
+  comps().forEach(c => { g.fillStyle = '#BA7517'; g.textBaseline = 'top'; g.fillText('C', gx(c), mid + 4); dot(g, gx(c), mid, 3, AMB); });
+  rares().forEach(c => { g.fillStyle = BLUE; g.textBaseline = 'bottom'; g.fillText('R', gx(c), mid - 4); dot(g, gx(c), mid, 3, BLUE); });
+  if (labels) arrow(g, L, gx(LAMBDA), T - 4, 'λ = 2 m', GREEN);
+  for (let i = 0; i < NP; i++) if (i !== trkIdx()) dot(g, gx(x0(i)), mid - disp(x0(i), t) * sc, 2, GREY);
+  const ti = trkIdx(), x = gx(x0(ti)), y = mid - disp(x0(ti), t) * sc;
+  g.strokeStyle = RED; g.lineWidth = 1; g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(x, mid); g.lineTo(x, y); g.moveTo(x, y); g.lineTo(L, y); g.stroke(); g.setLineDash([]);
+  dot(g, x, y, 8, RED, 'P' + (sel + 1));
+}
+
+function drawDT() {
+  const { g, w, h } = setup(cvs[2], 220), p = pal();
+  const L = 42, R = 12, T = 22, B = 34, gw = w - L - R;
+  const { mid, sc } = frame(g, w, h, L, R, T, B, p);
+  const xp = x0(trkIdx());
+  const Tp = 1 / f, span = 3 * Tp, t0 = Math.max(0, t - span), t1 = t0 + span;
+  const xt = tt => L + (tt - t0) / span * gw;
+  g.fillStyle = p.tx; g.font = '11px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+  g.strokeStyle = p.gr;
+  for (let k = Math.ceil(t0 / Tp - 1e-9); k * Tp <= t1 + 1e-9; k++) {
+    const x = xt(k * Tp);
+    g.beginPath(); g.moveTo(x, T); g.lineTo(x, h - B); g.stroke();
+    g.fillText((k * Tp).toFixed(1), x, h - B + 4);
+  }
+  g.fillText('time / s', L + gw / 2, h - 14);
+  g.strokeStyle = GREEN; g.lineWidth = 2.2; g.beginPath();
+  const n = 240;
+  for (let i = 0; i <= n; i++) { const tt = t0 + (t - t0) * i / n, y = mid - disp(xp, tt) * sc; i ? g.lineTo(xt(tt), y) : g.moveTo(xt(tt), y); }
+  g.stroke();
+  if (labels) { const k = Math.ceil(t0 / Tp - 1e-9); arrow(g, xt(k * Tp), xt((k + 1) * Tp), T - 4, 'T = ' + Tp.toFixed(1) + ' s', GREEN); }
+  const x = xt(t), y = mid - disp(xp, t) * sc;
+  g.strokeStyle = RED; g.lineWidth = 1; g.setLineDash([3, 3]);
+  g.beginPath(); g.moveTo(x, mid); g.lineTo(x, y); g.moveTo(x, y); g.lineTo(L, y); g.stroke(); g.setLineDash([]);
+  dot(g, x, y, 8, RED, 'P' + (sel + 1));
+}
+
+function info() {
+  const xp = x0(trkIdx()), d = disp(xp, t), P = pres(xp, t);
+  const dir = Math.abs(d) < 0.05 ? 'at its rest position' : (d > 0 ? d.toFixed(1) + ' cm to the RIGHT of rest' : Math.abs(d).toFixed(1) + ' cm to the LEFT of rest');
+  const pr = P > P0 + 2 ? 'HIGHER than normal (particles crowded together)' : (P < P0 - 2 ? 'LOWER than normal (particles spread apart)' : 'about normal');
+  $('info').innerHTML = '<b>P' + (sel + 1) + '</b> (rest position x = ' + xp.toFixed(1) + ' m) is now ' + dir + '. Displacement = <b>' + d.toFixed(1) + ' cm</b><br>' +
+    'Pressure around P' + (sel + 1) + ' = <b>' + P.toFixed(0) + '</b> units: ' + pr + '<br>' +
+    'f = ' + f.toFixed(1) + ' Hz → T = <b>' + (1 / f).toFixed(1) + ' s</b> &nbsp;|&nbsp; λ = 2 m &nbsp;|&nbsp; v = fλ = <b>' + (f * LAMBDA).toFixed(1) + ' m/s</b><br>' +
+    'Key idea: the pressure peak is at the compression centre, where displacement is zero. The pressure graph is a quarter of a cycle (¼ λ) out of step with the displacement graph.';
+}
+function outs() { $('oF').textContent = f.toFixed(1) + ' Hz'; $('oA').textContent = A + ' cm'; $('oP').textContent = 'P' + (sel + 1); }
+
+function loop(ts) {
+  if (last === null) last = ts;
+  const dt = Math.min((ts - last) / 1000, 0.05); last = ts;
+  if (run) t += dt;
+  drawMedium(); drawPressure(); drawDX(); drawDT(); info();
+  requestAnimationFrame(loop);
+}
+$('bPlay').onclick = () => { run = !run; $('bPlay').textContent = run ? 'Pause' : 'Play'; };
+$('bReset').onclick = () => { t = 0; };
+$('cLab').onchange = e => { labels = e.target.checked; };
+$('sF').oninput = e => { const T0 = 1 / f; f = +e.target.value; t = t * T0 * f; outs(); };
+$('sA').oninput = e => { A = +e.target.value; outs(); };
+$('sP').oninput = e => { sel = +e.target.value; outs(); };
+outs();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
