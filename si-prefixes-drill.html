@@ -3,291 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>K323 SI Prefixes Drill</title>
-<style>
-
-    /* ===== Self-Contained Reset & Utility Styles (Zero External Dependencies) ===== */
-    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: var(--c-border); }
-    html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-    body { margin: 0; line-height: inherit; font-size: 14px; }
-    h1, h2, h3, p { margin: 0; }
-    button, input { font-family: inherit; font-size: 100%; color: inherit; margin: 0; padding: 0; background-color: transparent; }
-    button { background-image: none; }
-    table { text-indent: 0; border-color: inherit; border-collapse: collapse; }
-    svg, canvas { display: block; }
-    kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-
-    /* Layout & Display */
-    .block { display: block; }
-    .inline-block { display: inline-block; }
-    .inline-flex { display: inline-flex; }
-    .flex { display: flex; }
-    .grid { display: grid; }
-    .hidden { display: none; }
-    .relative { position: relative; }
-    .absolute { position: absolute; }
-    .inset-0 { inset: 0; }
-
-    /* Flex & Grid */
-    .flex-1 { flex: 1 1 0%; }
-    .flex-col { flex-direction: column; }
-    .flex-col-reverse { flex-direction: column-reverse; }
-    .flex-wrap { flex-wrap: wrap; }
-    .shrink-0 { flex-shrink: 0; }
-    .items-start { align-items: flex-start; }
-    .items-center { align-items: center; }
-    .items-stretch { align-items: stretch; }
-    .justify-start { justify-content: flex-start; }
-    .justify-center { justify-content: center; }
-    .justify-between { justify-content: space-between; }
-    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .grid-cols-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-
-    /* Gaps */
-    .gap-0\.5 { gap: 0.125rem; }
-    .gap-1 { gap: 0.25rem; }
-    .gap-1\.5 { gap: 0.375rem; }
-    .gap-2 { gap: 0.5rem; }
-    .gap-2\.5 { gap: 0.625rem; }
-    .gap-3 { gap: 0.75rem; }
-    .gap-4 { gap: 1rem; }
-    .gap-x-3 { column-gap: 0.75rem; }
-    .gap-y-1 { row-gap: 0.25rem; }
-
-    /* Vertical Spacing (space-y-*) */
-    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
-    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
-    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
-    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
-    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
-    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
-    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
-    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
-    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
-
-    /* Padding & Margin */
-    .m-0 { margin: 0; }
-    .mx-auto { margin-left: auto; margin-right: auto; }
-    .-mx-1 { margin-left: -0.25rem; margin-right: -0.25rem; }
-    .mt-0\.5 { margin-top: 0.125rem; }
-    .mt-1 { margin-top: 0.25rem; }
-    .mt-2 { margin-top: 0.5rem; }
-    .mb-1\.5 { margin-bottom: 0.375rem; }
-    .mb-3 { margin-bottom: 0.75rem; }
-    .p-0 { padding: 0; }
-    .p-1 { padding: 0.25rem; }
-    .p-2 { padding: 0.5rem; }
-    .p-3 { padding: 0.75rem; }
-    .p-3\.5 { padding: 0.875rem; }
-    .p-4 { padding: 1rem; }
-    .p-5 { padding: 1.25rem; }
-    .p-6 { padding: 1.5rem; }
-    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
-    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
-    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
-    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
-    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-    .px-4 { padding-left: 1rem; padding-right: 1rem; }
-    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-    .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
-    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
-    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-    .pt-0\.5 { padding-top: 0.125rem; }
-    .pt-1 { padding-top: 0.25rem; }
-    .pt-2 { padding-top: 0.5rem; }
-    .pb-0\.5 { padding-bottom: 0.125rem; }
-    .pb-2 { padding-bottom: 0.5rem; }
-    .pb-3 { padding-bottom: 0.75rem; }
-    .pb-3\.5 { padding-bottom: 0.875rem; }
-    .pl-2 { padding-left: 0.5rem; }
-    .pr-3 { padding-right: 0.75rem; }
-
-    /* Sizing */
-    .w-2\.5 { width: 0.625rem; }
-    .w-3\.5 { width: 0.875rem; }
-    .w-4 { width: 1rem; }
-    .w-6 { width: 1.5rem; }
-    .w-7 { width: 1.75rem; }
-    .w-9 { width: 2.25rem; }
-    .w-10 { width: 2.5rem; }
-    .w-12 { width: 3rem; }
-    .w-24 { width: 6rem; }
-    .w-px { width: 1px; }
-    .w-full { width: 100%; }
-    .min-w-0 { min-width: 0; }
-    .min-w-\[400px\] { min-width: 400px; }
-    .max-w-full { max-width: 100%; }
-    .max-w-md { max-width: 28rem; }
-    .max-w-3xl { max-width: 48rem; }
-    .max-w-5xl { max-width: 64rem; }
-    .h-2 { height: 0.5rem; }
-    .h-2\.5 { height: 0.625rem; }
-    .h-3\.5 { height: 0.875rem; }
-    .h-4 { height: 1rem; }
-    .h-6 { height: 1.5rem; }
-    .h-7 { height: 1.75rem; }
-    .h-10 { height: 2.5rem; }
-    .h-12 { height: 3rem; }
-    .h-24 { height: 6rem; }
-    .h-full { height: 100%; }
-
-    /* Typography */
-    .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .font-normal { font-weight: 400; }
-    .font-medium { font-weight: 500; }
-    .font-semibold { font-weight: 600; }
-    .font-bold { font-weight: 700; }
-    .font-extrabold { font-weight: 800; }
-    .italic { font-style: italic; }
-    .uppercase { text-transform: uppercase; }
-    .capitalize { text-transform: capitalize; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    .whitespace-nowrap { white-space: nowrap; }
-    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .underline-offset-2 { text-underline-offset: 2px; }
-    .text-left { text-align: left; }
-    .text-center { text-align: center; }
-    .text-right { text-align: right; }
-    .text-xs { font-size: 0.75rem; line-height: 1rem; }
-    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-    .text-base { font-size: 1rem; line-height: 1.5rem; }
-    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
-    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-    .text-6xl { font-size: 3.75rem; line-height: 1; }
-    .leading-none { line-height: 1; }
-    .leading-tight { line-height: 1.25; }
-    .leading-snug { line-height: 1.375; }
-    .leading-relaxed { line-height: 1.625; }
-    .tracking-tight { letter-spacing: -0.025em; }
-    .tracking-wide { letter-spacing: 0.025em; }
-    .tracking-wider { letter-spacing: 0.05em; }
-    .tracking-widest { letter-spacing: 0.1em; }
-
-    /* Colors */
-    .bg-\[var\(--c-bg\)\] { background-color: var(--c-bg); }
-    .bg-\[var\(--c-border\)\] { background-color: var(--c-border); }
-    .bg-\[var\(--c-card\)\] { background-color: var(--c-card); }
-    .bg-\[var\(--c-primary\)\] { background-color: var(--c-primary); }
-    .bg-\[var\(--c-success\)\] { background-color: var(--c-success); }
-    .text-\[var\(--c-fg\)\] { color: var(--c-fg); }
-    .text-\[var\(--c-muted\)\] { color: var(--c-muted); }
-    .text-\[var\(--c-primary\)\] { color: var(--c-primary); }
-    .text-\[var\(--c-primary-fg\)\] { color: var(--c-primary-fg); }
-    .text-white { color: #FFFFFF; }
-    .placeholder\:text-\[var\(--c-placeholder\)\]::placeholder { color: var(--c-placeholder); }
-
-    /* Borders & Dividers */
-    .border { border-width: 1px; }
-    .border-b { border-bottom-width: 1px; }
-    .border-l-4 { border-left-width: 4px; }
-    .border-dashed { border-style: dashed; }
-    .border-collapse { border-collapse: collapse; }
-    .border-\[var\(--c-border\)\] { border-color: var(--c-border); }
-    .border-\[var\(--c-card-line\)\] { border-color: var(--c-card-line); }
-    .border-\[var\(--c-primary\)\] { border-color: var(--c-primary); }
-    .border-\[var\(--c-success\)\] { border-color: var(--c-success); }
-    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
-    .divide-\[var\(--c-card-line\)\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--c-card-line); }
-
-    /* Radius, Shadow, Effects */
-    .rounded { border-radius: 0.25rem; }
-    .rounded-md { border-radius: 0.375rem; }
-    .rounded-lg { border-radius: 0.5rem; }
-    .rounded-xl { border-radius: 0.75rem; }
-    .rounded-2xl { border-radius: 1rem; }
-    .rounded-full { border-radius: 9999px; }
-    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(43, 71, 83, 0.08); }
-    .opacity-50 { opacity: 0.5; }
-    .overflow-hidden { overflow: hidden; }
-    .overflow-x-auto { overflow-x: auto; }
-    .-rotate-90 { transform: rotate(-90deg); }
-
-    /* Interaction & Transitions */
-    .cursor-pointer { cursor: pointer; }
-    .cursor-default { cursor: default; }
-    .transition-all { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
-    .transition-colors { transition-property: color, background-color, border-color; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
-    .transition-opacity { transition-property: opacity; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
-
-    .focus\:outline-none:focus { outline: none; }
-    .focus\:border-\[var\(--c-primary\)\]:focus { border-color: var(--c-primary); }
-    .hover\:border-\[var\(--c-primary\)\]:hover { border-color: var(--c-primary); }
-    .hover\:border-\[var\(--c-error\)\]:hover { border-color: var(--c-error); }
-    .hover\:border-\[var\(--c-warning\)\]:hover { border-color: var(--c-warning); }
-    .hover\:text-\[var\(--c-fg\)\]:hover { color: var(--c-fg); }
-    .hover\:opacity-90:hover { opacity: 0.9; }
-    .hover\:underline:hover { text-decoration-line: underline; }
-    .disabled\:opacity-35:disabled { opacity: 0.35; }
-    .disabled\:opacity-40:disabled { opacity: 0.4; }
-    .disabled\:cursor-not-allowed:disabled { cursor: not-allowed; }
-    .disabled\:shadow-none:disabled { box-shadow: none; }
-
-    /* Responsive: sm (>= 640px) */
-    @media (min-width: 640px) {
-      .sm\:inline { display: inline; }
-      .sm\:inline-flex { display: inline-flex; }
-      .sm\:flex-row { flex-direction: row; }
-      .sm\:items-start { align-items: flex-start; }
-      .sm\:items-center { align-items: center; }
-      .sm\:justify-between { justify-content: space-between; }
-      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .sm\:gap-1\.5 { gap: 0.375rem; }
-      .sm\:gap-3 { gap: 0.75rem; }
-      .sm\:gap-4 { gap: 1rem; }
-      .sm\:space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
-      .sm\:space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
-      .sm\:p-4 { padding: 1rem; }
-      .sm\:p-5 { padding: 1.25rem; }
-      .sm\:p-6 { padding: 1.5rem; }
-      .sm\:p-7 { padding: 1.75rem; }
-      .sm\:p-8 { padding: 2rem; }
-      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .sm\:py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-      .sm\:py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
-      .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
-      .sm\:py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-      .sm\:w-11 { width: 2.75rem; }
-      .sm\:w-auto { width: auto; }
-      .sm\:h-11 { height: 2.75rem; }
-      .sm\:text-left { text-align: left; }
-      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
-      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
-      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
-      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
-      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
-      .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
-      .sm\:text-7xl { font-size: 4.5rem; line-height: 1; }
-    }
-
-    /* Responsive: md (>= 768px) */
-    @media (min-width: 768px) {
-      .md\:inline { display: inline; }
-    }
-
-    /* Responsive: lg (>= 1024px) */
-    @media (min-width: 1024px) {
-      .lg\:block { display: block; }
-      .lg\:flex { display: flex; }
-      .lg\:flex-col { flex-direction: column; }
-      .lg\:hidden { display: none; }
-      .lg\:grid-cols-\[195px_1fr_215px\] { grid-template-columns: 195px 1fr 215px; }
-    }
-
+  <title>SI Prefixes Drill</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
     body.theme-coastal {
       /* Exact swatches sampled from uploaded palette */
       --p-mint:   #ADDBC4;
@@ -497,6 +215,29 @@
       pointer-events: none;
       z-index: 50;
     }
+
+    .site-footer {
+      border-top: 1px solid rgba(43, 71, 83, 0.14);
+      padding: 1.1rem 0 0.5rem;
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      text-align: center;
+    }
+    .footer-logo {
+      height: 60px;
+      width: auto;
+      opacity: 0.78;
+      transition: opacity 180ms ease;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    @media (hover: hover) {
+      .footer-logo:hover { opacity: 1; }
+    }
   </style>
 </head>
 <body class="theme-coastal antialiased m-0 p-0">
@@ -518,9 +259,8 @@
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-1.5">
             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold tint-primary border text-[var(--c-fg)]">
-              K323 &middot; Topic 1
+              Topic 1
             </span>
-            <span class="text-xs text-[var(--c-muted)] hidden sm:inline">G3 Physics &middot; LO 1(c)</span>
           </div>
           <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-[var(--c-fg)] truncate">
             SI Prefixes Drill
@@ -599,11 +339,11 @@
         </button>
       </div>
 
-      <!-- Collapsible K323 Reference Ladder -->
+      <!-- Collapsible Reference Ladder -->
       <section id="refLadderPanel" class="hidden glass-card rounded-2xl p-4 animate-pop">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <h2 class="text-sm font-bold text-[var(--c-fg)]">K323 Syllabus Prefixes Ladder</h2>
+            <h2 class="text-sm font-bold text-[var(--c-fg)]">SI Prefixes Ladder</h2>
             <p class="text-xs text-[var(--c-muted)]">Hide once confident for stronger exam recall.</p>
           </div>
           <span class="text-xs font-mono px-2 py-0.5 rounded-md border border-[var(--c-border)] bg-[var(--c-bg)] text-[var(--c-muted)]">Base = &times; 10&#8304;</span>
@@ -679,7 +419,7 @@
           <p id="feedbackAnswer" class="text-sm text-[var(--c-fg)] leading-relaxed"></p>
           <p id="feedbackTip" class="text-xs text-[var(--c-muted)] leading-relaxed"></p>
 
-          <!-- Real-World Scale Anchor (LO 1(d)) -->
+          <!-- Real-World Scale Anchor -->
           <div id="feedbackAnchor" class="rounded-xl border border-[var(--c-border)] bg-[var(--c-bg)] px-3 py-2 text-xs text-[var(--c-muted)] flex items-start gap-2">
             <svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color: var(--c-primary);" aria-hidden="true">
               <circle cx="10" cy="10" r="7.5" />
@@ -786,7 +526,7 @@
               </span>
               <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--c-fg)]">Beat the Clock Challenge</h2>
               <p class="text-sm text-[var(--c-muted)] leading-relaxed">
-                Answer as many random K323 prefix questions as possible in <strong>90 seconds</strong>.
+                Answer as many random SI prefix questions as possible in <strong>90 seconds</strong>.
                 Live encouragement stays on the sides so your eyes stay locked on the next question!
               </p>
             </div>
@@ -1055,11 +795,16 @@
       </div>
 
     </section>
+
+    <!-- Subtle Brand Footer -->
+    <footer class="site-footer" aria-label="Evan's Space Physics">
+      <img src="data:image/png;base64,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" alt="Evan's Space Physics logo" class="footer-logo" width="63" height="60" loading="lazy" />
+    </footer>
   </div>
 
   <script>
     (() => {
-      // ----- K323 Syllabus Prefixes (Topic 1, LO 1(c), p. 10) + LO 1(d) Anchors -----
+      // ----- SI Prefixes + Real-World Scale Anchors -----
       const PREFIXES = [
         { name: 'tera',  symbol: 'T', exp: 12, decimal: '1 000 000 000 000', plain: 'one trillion',  anchor: '1 TB hard drive, or a large city’s hourly electricity use (~10¹² J).' },
         { name: 'giga',  symbol: 'G', exp: 9,  decimal: '1 000 000 000',     plain: 'one billion',   anchor: 'Wi-Fi & 5G signals operate at GHz frequencies (~2.4–5 GHz).' },
@@ -1149,7 +894,7 @@
       const PRAISE_MESSAGES = [
         'Spot on! Keep that momentum going!',
         'Nailed it! You know your prefixes well.',
-        'Awesome work — K323 exam-ready!',
+        'Awesome work — exam-ready!',
         'Correct! Sharp thinking.',
         'Brilliant! Another one locked in.',
         'You got it! Making great progress.',
@@ -1177,7 +922,7 @@
         '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³',
         '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
       };
-      const LB_KEY = 'k323_prefix_leaderboard_90s_v1';
+      const LB_KEY = 'si_prefix_leaderboard_90s_v1';
       const CHALLENGE_DURATION_MS = 90000;
       const RING_CIRCUMFERENCE = 2 * Math.PI * 42; // 263.89
 
@@ -1436,7 +1181,7 @@
             hints: [getSizeHint(p.exp), `Its symbol is "${p.symbol}".`],
             answerLine: `${formatFactor(p.exp)} corresponds to ${p.name} (${p.symbol}).`,
             tip: Math.abs(p.exp) <= 2
-              ? 'deci (10⁻¹) and centi (10⁻²) sit in steps of 1 — all other K323 prefixes jump by 3.'
+              ? 'deci (10⁻¹) and centi (10⁻²) sit in steps of 1 — all other SI prefixes jump by 3.'
               : `${p.exp > 0 ? 'Positive' : 'Negative'} exponent means ${p.exp > 0 ? 'larger' : 'smaller'} than 1.`
           };
         }
@@ -1565,7 +1310,7 @@
               `Raise that factor to the power of ${av.dim}: (${formatPow10(p.exp)})${toSup(av.dim)}.`
             ],
             answerLine: `1 ${srcUnit} = (${formatPow10(p.exp)} ${av.unit})${toSup(av.dim)} = ${correct}.`,
-            tip: `Common K323 trap: when converting ${av.label}, multiply the prefix exponent by ${av.dim}: ${p.exp} × ${av.dim} = ${totalExp}.`
+            tip: `Common exam trap: when converting ${av.label}, multiply the prefix exponent by ${av.dim}: ${p.exp} × ${av.dim} = ${totalExp}.`
           };
         }
 
