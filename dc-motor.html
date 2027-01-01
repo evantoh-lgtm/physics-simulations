@@ -30,7 +30,7 @@ figcaption{font-size:12.5px;color:var(--mut);margin-top:4px}
 <button id="rst">↺ Reset</button>
 </div>
 <div class="ctl">
-<label>Size of current <input type="range" id="pw" min="1" max="10" value="5"></label>
+<label>Size of current (0 = off) <input type="range" id="pw" min="0" max="10" value="5"></label>
 <label>Strength of magnetic field <input type="range" id="bf" min="1" max="10" value="5"></label>
 <label>3D view angle <input type="range" id="yaw" min="-80" max="80" value="40"></label>
 </div>
@@ -49,10 +49,10 @@ function theme(){const g=getComputedStyle(document.documentElement);['card','tx'
 function size(){const d=devicePixelRatio||1;for(const k in cv){const c=cv[k],w=c.clientWidth,h=w*.9;c.width=w*d;c.height=h*d;c.style.height=h+'px';c._w=w;c._h=h;c._d=d}}
 function ctx(c){const x=c.getContext('2d');x.setTransform(c._d,0,0,c._d,0,0);x.clearRect(0,0,c._w,c._h);x.setLineDash([]);x.lineCap='round';return x}
 function arrow(x,x0,y0,x1,y1,color,lw,hd){if(color===col.cur){lw=.9+.25*$('pw').value;hd=6+.5*$('pw').value}x.strokeStyle=x.fillStyle=color;x.lineWidth=lw;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1,y1);x.stroke();const a=Math.atan2(y1-y0,x1-x0);x.beginPath();x.moveTo(x1+hd*.3*Math.cos(a),y1+hd*.3*Math.sin(a));x.lineTo(x1-hd*Math.cos(a-.45),y1-hd*Math.sin(a-.45));x.lineTo(x1-hd*Math.cos(a+.45),y1-hd*Math.sin(a+.45));x.closePath();x.fill()}
-function der(){const s0=S.rc?-1:1,bx=S.rm?-1:1,c=Math.cos(S.th);return{s0,bx,c,sA:Math.abs(c)<.04?0:s0*Math.sign(c)}}
-function snapStep(dt,d){const q=Math.PI/6,dir=d.s0*d.bx;S.w=0;S.t+=dt;S.ph+=dt*1.8*(.4+.12*$('pw').value);if(S.tgt==null||S.td!==dir){S.td=dir;S.tgt=dir>0?(Math.floor(S.th/q+1e-6)+1)*q:(Math.ceil(S.th/q-1e-6)-1)*q}
+function der(){const s0=S.rc?-1:1,bx=S.rm?-1:1,c=Math.cos(S.th);return{s0,bx,c,sA:(Math.abs(c)<.04||+$('pw').value===0)?0:s0*Math.sign(c)}}
+function snapStep(dt,d){if(+$('pw').value===0){S.run=0;setRunBtn();return}const q=Math.PI/6,dir=d.s0*d.bx;S.w=0;S.t+=dt;S.ph+=dt*1.8*(.4+.12*$('pw').value);if(S.tgt==null||S.td!==dir){S.td=dir;S.tgt=dir>0?(Math.floor(S.th/q+1e-6)+1)*q:(Math.ceil(S.th/q-1e-6)-1)*q}
 S.th+=dir*dt;if(dir>0?S.th>=S.tgt:S.th<=S.tgt){S.th=S.tgt;S.tgt=null;S.run=0;setRunBtn()}}
-function step(dt){const d=der(),P=+$('pw').value*+$('bf').value/5;if(S.snap){snapStep(dt,d);return}for(let i=0;i<4;i++){const h=dt/4,tq=1.5*P*d.s0*d.bx*Math.abs(Math.cos(S.th));S.w+=(tq-.8*S.w)*h;S.th+=S.w*h}
+function step(dt){const d=der(),P=+$('pw').value*+$('bf').value/5;if(S.snap){snapStep(dt,d);return}for(let i=0;i<4;i++){const h=dt/4,tq=1.5*P*d.s0*d.bx*Math.abs(Math.cos(S.th));S.w+=(tq-(P?.8:2.5)*S.w)*h;if(!P&&Math.abs(S.w)<.03)S.w=0;if(P&&Math.abs(S.w)<.02&&Math.abs(Math.cos(S.th))<.15)S.w=.1*d.s0*d.bx;S.th+=S.w*h}
 S.t+=dt;S.ph+=dt*1.8*(.4+.12*$('pw').value)}
 function d2(){const c=cv.c2,x=ctx(c),W=c._w,H=c._h,d=der(),u=Math.min(W/13,H/10.5),cx=W/2,cy=H/2,R=2.6*u,th=S.th;
 for(const sd of[-1,1]){const p=(sd<0)==(d.bx>0)?'N':'S';x.fillStyle=p=='N'?col.n:col.s;x.fillRect(cx+(sd<0?-6.2*u:3.6*u),cy-2.6*u,2.6*u,5.2*u);x.fillStyle='#fff';x.font=`bold ${1.4*u}px system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(p,cx+sd*4.9*u,cy)}
@@ -111,7 +111,7 @@ const at=s=>{s=(s%tot+tot)%tot;let i=0;while(s>L[i]){s-=L[i];i++}const f=s/L[i];
 const N=Math.round(tot/1.1);for(let k=0;k<N;k++){const s=k*tot/N+S.ph,m=(s%tot+tot)%tot,c=chev(pts,L,m),a=c?c[0]:[-99,-99],b=c?[a[0]+(c[1][0]-a[0])/4,a[1]+(c[1][1]-a[1])/4]:a;arrow(x,a[0],a[1],b[0]*1+(b[0]-a[0])*3,b[1]+(b[1]-a[1])*3,col.cur,2,8)}}
 if(S.frc&&d.sA){const f=d.sA*d.bx;for(const[m,g]of[[A(0),1],[B(0),-1]]){const a=P(m[0],m[1],m[2]),b=P(m[0],m[1]+g*f*(.4+.028*$('pw').value*$('bf').value),m[2]);arrow(x,a[0],a[1],b[0],b[1],col.frc,3.5,11);x.fillStyle=col.frc;x.font=`bold ${.7*u}px system-ui`;x.textAlign='left';x.fillText('F',b[0]+6,b[1])}}
 mag(-far)}
-function upd(){const s0=S.rc?-1:1,bx=S.rm?-1:1,up=s0*bx>0;$('info').innerHTML=`Field points <b>${bx>0?'left → right':'right → left'}</b> · current in the right-hand side is <b>${s0>0?'out of the page (•)':'into the page (×)'}</b> · force on it is <b>${up?'up':'down'}</b> (Fleming’s left-hand rule) → coil turns <b>${up?'anticlockwise ↺':'clockwise ↻'}</b>. The commutator reverses the current every half turn so the turning never changes direction.`}
+function upd(){if(+$('pw').value===0){$('info').innerHTML='<b>Current = 0</b>: there is no current in the coil, so there is <b>no force</b> on it and the coil slows to a stop. Increase the size of the current to make it turn.';return}const s0=S.rc?-1:1,bx=S.rm?-1:1,up=s0*bx>0;$('info').innerHTML=`Field points <b>${bx>0?'left → right':'right → left'}</b> · current in the right-hand side is <b>${s0>0?'out of the page (•)':'into the page (×)'}</b> · force on it is <b>${up?'up':'down'}</b> (Fleming’s left-hand rule) → coil turns <b>${up?'anticlockwise ↺':'clockwise ↻'}</b>. The commutator reverses the current every half turn so the turning never changes direction.`}
 const tg=(id,k)=>$(id).onclick=e=>{S[k]^=1;e.target.classList.toggle('on',!!S[k])};
 tg('bcur','cur');tg('bfrc','frc');
 $('rcur').onclick=e=>{S.rc^=1;e.target.classList.toggle('on',!!S.rc);upd()};
@@ -121,10 +121,10 @@ $('rst').onclick=()=>{S.th=S.snap?0:.4;S.w=0;S.tgt=null;if(S.snap){S.run=0;setRu
 function setRunBtn(){const b=$('run');b.textContent=S.run?'⏸ Pause':(S.snap?'▶ Next 30°':'▶ Run');b.classList.toggle('on',!!S.run)}
 $('snap').onclick=e=>{S.snap^=1;e.target.classList.toggle('on',!!S.snap);S.w=0;S.tgt=null;if(S.snap){S.th=Math.round(S.th/(Math.PI/6))*Math.PI/6;S.run=0}else S.run=1;setRunBtn()};
 function note(){const n=$('note');if(!S.snap){n.style.display='none';return}n.style.display='';const d=der(),a=Math.round(((S.th*180/Math.PI)%360+360)%360),m=Math.round(Math.abs(d.c)*100);let t;
-if(!d.sA)t=`<b>${a}°</b>: coil is vertical. The brushes touch the gaps in the split ring, so <b>no current</b> and <b>no force</b>. Press Next 30° and watch the current in each side reverse as the commutator switches.`;
+if(+$('pw').value===0)t=`<b>${a}°</b>: the current is zero, so there is <b>no force</b> on the coil and it does not turn. Increase the size of the current to make it turn.`;else if(!d.sA)t=`<b>${a}°</b>: coil is vertical. The brushes touch the gaps in the split ring, so <b>no current</b> and <b>no force</b>. Press Next 30° and watch the current in each side reverse as the commutator switches.`;
 else{const up=d.s0*d.bx>0;t=`<b>${a}°</b>: right-hand side – current ${d.s0>0?'out of page (•)':'into page (×)'}, force <b>${up?'up':'down'}</b>; left-hand side – current ${d.s0>0?'into page (×)':'out of page (•)'}, force <b>${up?'down':'up'}</b>. Turning effect: <b>${m}%</b> of maximum.`}
 if(n._t!==t){n._t=t;n.innerHTML=t}}
-addEventListener('resize',size);
+$('pw').oninput=upd;addEventListener('resize',size);
 let last=0;function loop(ts){const dt=Math.min(.033,(ts-last)/1000||0);last=ts;if(S.run)step(dt);theme();d2();d3();note();requestAnimationFrame(loop)}
 size();upd();requestAnimationFrame(loop);
 </script></body></html>
